@@ -10,7 +10,9 @@ Syzyply 本体は MIT ライセンスです（`LICENSE.txt`）。配布版には
 | PySide6 / Shiboken6 6.12.1 | LGPL-3.0 | https://download.qt.io/official_releases/QtForPython/pyside6/ （`PySide6-6.12.1-src`） |
 | LibRaw 0.22.2（rawpy 0.28.0 に含まれる） | LGPL-2.1 / CDDL-1.0 | https://github.com/LibRaw/LibRaw/tree/0.22.2 ・ https://github.com/letmaik/rawpy/tree/v0.28.0 |
 
-これらは `_internal` フォルダの `PySide6`、`shiboken6`、`rawpy` に独立した DLL / PYD として置いてあり、互換性のある自分でビルドした版に差し替えられます。その目的で Syzyply を改変・解析することを制限しません。Syzyply 自体のソースとビルド手順は https://github.com/Shogunism/syzyply にあります。
+Windows 版では、これらは `_internal` フォルダの `PySide6`、`shiboken6`、`rawpy` に独立した DLL / PYD として置いてあり、互換性のある自分でビルドした版に差し替えられます。その目的で Syzyply を改変・解析することを制限しません。Syzyply 自体のソースとビルド手順は https://github.com/Shogunism/syzyply にあります。
+
+Mac 版では `Syzyply.app/Contents/Frameworks` に入っています。差し替えたあとは `codesign --force --deep --sign - Syzyply.app` で署名し直してください。Mac 版の OpenCV には FFmpeg（LGPL-2.1）などの共有ライブラリも含まれます。ソースとビルド手順は https://github.com/opencv/opencv-python にあります。
 
 ## そのほか
 

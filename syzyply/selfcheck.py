@@ -1,5 +1,5 @@
 """配布した実行ファイルに必要な部品がそろっているかを、写真なしで確かめる。"""
-import os, tempfile
+import os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -23,5 +23,6 @@ def selfcheck():
     print("図の出力: OK")
     from .gui.app import Main, make_app
     app = make_app(); w = Main(); w.show(); app.processEvents()
-    assert not app.windowIcon().isNull() and app.windowIcon().availableSizes(); w.close(); print("画面: OK")
+    if sys.platform != "darwin": assert not app.windowIcon().isNull() and app.windowIcon().availableSizes()
+    w.close(); print("画面: OK")
     return 0

@@ -1,0 +1,55 @@
+# Mac 版（お試し）。mac ブランチへの push で作って試し、結果を mac-preview ブランチに置く。
+# mac-v で始まるタグなら、試験版 (Pre-release) として公開もする
+name: mac
+on:
+  push:
+    branches: [mac]
+    tags: ["mac-v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 作って試す
+        run: |
+          mkdir -p preview; exec > >(tee preview/log.txt) 2>&1; set -x
+          sw_vers; uname -m
+          python -m pip install -q -r requirements.txt pyinstaller==6.22.3
+          QT_QPA_PLATFORM=offscreen python -m pytest -q tests
+          python scripts/make_sample.py sample 12
+          python scripts/gui_tour.py sample preview
+          python packaging/build.py > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          tail -3 build.log; grep "見つからない" build.log || true
+          mkdir check; ditto -x -k dist/Syzyply-*.zip check; ls -la check/Syzyply check/Syzyply/licenses
+          app=check/Syzyply/Syzyply.app; bin=$app/Contents/MacOS/Syzyply
+          codesign --verify --deep --strict "$app"; codesign -dv "$app"; file "$bin"; du -sh "$app"
+          plutil -p "$app/Contents/Info.plist"; find "$app" -name "*av*.dylib" -o -name "libraw*" | head
+          "$bin" selfcheck
+          "$bin" run --auto sample -o out_app
+          python -m syzyply run --auto sample -o out_src
+          python -c "import tifffile, numpy as np; print('ソースと一致', [np.array_equal(tifffile.imread(f'out_app/{f}'), tifffile.imread(f'out_src/{f}')) for f in ('final.tif', 'retouch.tif', 'stack.dng')])"
+          python -c "import tifffile; tifffile.imwrite('preview/final.tif', tifffile.imread('out_app/final.tif'), compression='zlib')"
+          # Finder から開くのと同じ起動
+          open "$app"; sleep 25; pgrep -fl "Syzyply.app/Contents/MacOS" ; screencapture -x preview/desktop.png || true
+          osascript -e 'tell application "Syzyply" to quit' || pkill -f Syzyply.app; sleep 4; if pgrep -f "Syzyply.app/Contents/MacOS"; then echo "終了しない"; exit 1; fi
+          echo "ALL OK"
+      - name: 結果を mac-preview に置く
+        if: always() && github.ref_type == 'branch'
+        run: |
+          cd preview; git init -q -b mac-preview; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "${{ github.sha }} の結果"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" mac-preview
+      - name: 試験版として公開
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Syzyply-*.zip dist/Syzyply-*.sha256 --verify-tag --prerelease --latest=false --title "Syzyply for Mac お試し版 ${GITHUB_REF_NAME#mac-v}" --notes-file "packaging/notes/$GITHUB_REF_NAME.md"

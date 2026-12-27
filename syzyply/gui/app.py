@@ -34,7 +34,7 @@ EXPORT = {"仕上げ済み TIFF 16bit (*.tif)": "final.tif", "レタッチ用 TI
 ADVICE = "採用率・積み方・補正・合成方法を写真ごとに測って選びます。初回は200枚で3分前後かかります。"
 BATCH = (5, 10, 20, 30, 50, 100)
 STYLE = """
-* { font-family: 'Yu Gothic UI', 'Meiryo UI'; font-size: 13px; }
+* { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Hiragino Sans'; font-size: 13px; }
 QMainWindow, QWidget { background: #222222; color: #efefef; }
 QTabWidget::pane { border: 0; border-top: 1px solid #3a3a3a; }
 QTabBar::tab { padding: 9px 22px; color: #9c9c9c; border-bottom: 2px solid transparent; }
@@ -610,7 +610,8 @@ def make_app(argv=()):
     app = QApplication.instance() or QApplication(["Syzyply", *argv]); app.setStyle("Fusion"); app.setStyleSheet(STYLE)
     p = QPalette()
     for r, c in ((QPalette.Window, "#222222"), (QPalette.WindowText, "#efefef"), (QPalette.Base, "#191919"), (QPalette.Text, "#efefef"), (QPalette.Button, "#333333"), (QPalette.ButtonText, "#efefef"), (QPalette.Highlight, "#1f6fc9"), (QPalette.PlaceholderText, "#808080")): p.setColor(r, QColor(c))
-    app.setPalette(p); app.setWindowIcon(QIcon(str(Path(__file__).with_name("syzyply.ico"))))
+    app.setPalette(p)
+    if sys.platform != "darwin": app.setWindowIcon(QIcon(str(Path(__file__).with_name("syzyply.ico"))))  # Mac は .app のアイコンを使う
     if sys.platform == "win32":  # タスクバーで python.exe のアイコンにまとめられないようにする
         import ctypes; ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Shogunism.Syzyply")
     return app
