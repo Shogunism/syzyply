@@ -40,7 +40,9 @@ jobs:
           python -c "import tifffile; tifffile.imwrite('preview/final.tif', tifffile.imread('out_app/final.tif'), compression='zlib')"
           # Finder から開くのと同じ起動
           open "$app"; sleep 25; pgrep -fl "Syzyply.app/Contents/MacOS" ; screencapture -x preview/desktop.png || true
-          osascript -e 'tell application "Syzyply" to quit' || pkill -f Syzyply.app; sleep 4; if pgrep -f "Syzyply.app/Contents/MacOS"; then echo "終了しない"; exit 1; fi
+          osascript -e 'tell application "Syzyply" to quit' || true  # Qt は「取り消し」と返してから自分で終わるので、実際に消えたかで判定する
+          for i in $(seq 15); do sleep 1; pgrep -f "Syzyply.app/Contents/MacOS" > /dev/null || break; done
+          if pgrep -f "Syzyply.app/Contents/MacOS"; then echo "終了しない"; exit 1; fi; echo "${i}秒で自分から終了"
           echo "ALL OK"
       - name: 結果を mac-preview に置く
         if: always() && github.ref_type == 'branch'
