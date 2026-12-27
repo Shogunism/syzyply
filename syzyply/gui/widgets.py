@@ -254,3 +254,43 @@ class RankModel(QAbstractTableModel):
             self.toggled.emit(self.rows[i.row()]["name"], Qt.CheckState(v) == Qt.Checked)
             return True
         return False
+
+
+class SnrChart(QWidget):
+    """細かさごとの SNR。1 の線を下回った所から先は、本物の模様として読めない。"""
+    SERIES = [("full", USED, "スタック"), ("n1", "#e76624", "ベスト 1枚"), ("null", "#8a8a8a", "陰性対照")]
+
+    def __init__(self, parent=None):
+        super().__init__(parent); self.res = None; self.hover = None; self.setMouseTracking(True); self.setMinimumHeight(210); self.setAccessibleName("細かさごとのSNRのグラフ")
+
+    def set_result(self, res):
+        self.res = res; self.hover = None
+        if res: self.f = np.array(res["freq"]); self.y = {k: np.sqrt(np.maximum(np.array(res["conditions"][k]["S"]) / np.maximum(res["conditions"][k]["N"], 1e-12), 1e-6)) for k, *_ in self.SERIES}
+        self.update()
+
+    def _xy(self, r, f, y):
+        return QPointF(r.left() + (f - .02) / .48 * r.width(), r.bottom() - (np.log10(np.clip(y, .03, 1000)) + 1.523) / 4.523 * r.height())
+
+    def paintEvent(self, _):
+        p = QPainter(self); p.setRenderHint(QPainter.Antialiasing); p.fillRect(self.rect(), QColor(SURFACE)); r = QRectF(self.rect()).adjusted(52, 30, -14, -42)
+        if not self.res: p.setPen(QColor(MUTED)); p.drawText(self.rect(), Qt.AlignCenter, "検証すると、細かさごとのSNRが表示されます"); return
+        for v in (.1, 1, 10, 100, 1000):
+            a = self._xy(r, .02, v); b = self._xy(r, .5, v); p.setPen(QPen(QColor("#9c9c9c" if v == 1 else "#2c2c2c"), 1, Qt.DashLine if v == 1 else Qt.SolidLine)); p.drawLine(a, b)
+            p.setPen(QColor(MUTED)); p.drawText(QRectF(0, a.y() - 9, r.left() - 8, 18), Qt.AlignRight | Qt.AlignVCenter, f"{v:g}")
+        p.drawText(QRectF(r.right() - 120, self._xy(r, .5, 1).y() - 19, 118, 18), Qt.AlignRight, "信号 = ノイズ")
+        for per in (20, 10, 8, 5, 4, 3, 2): x = self._xy(r, 1 / per, 1).x(); p.drawText(QRectF(x - 20, r.bottom() + 4, 40, 16), Qt.AlignCenter, str(per))
+        p.drawText(QRectF(r.left(), r.bottom() + 21, r.width(), 18), Qt.AlignCenter, "模様の周期 [px]（右ほど細かい）")
+        m = np.flatnonzero(self.f > .02)
+        for k, col, _n in self.SERIES: p.setPen(QPen(QColor(col), 2)); p.drawPolyline([self._xy(r, self.f[i], self.y[k][i]) for i in m])
+        if self.hover is not None: x = self._xy(r, self.f[self.hover], 1).x(); p.setPen(QPen(QColor(MUTED), 1)); p.drawLine(QPointF(x, r.top()), QPointF(x, r.bottom()))
+        p.setPen(QColor(TEXT)); p.drawText(QPointF(12, 19), "SNR"); x = r.right() - 290
+        for k, col, n in self.SERIES: p.setPen(QPen(QColor(col), 2)); p.drawLine(QPointF(x, 14), QPointF(x + 14, 14)); p.setPen(QColor(MUTED)); p.drawText(QPointF(x + 20, 19), n); x += 98
+
+    def mouseMoveEvent(self, e):
+        if not self.res: return
+        r = QRectF(self.rect()).adjusted(52, 30, -14, -42); f = .02 + (e.position().x() - r.left()) / r.width() * .48
+        self.hover = int(np.argmin(np.abs(self.f - f))) if .02 <= f <= .5 else None; self.update()
+        if self.hover is not None: i = self.hover; QToolTip.showText(e.globalPosition().toPoint(), f"周期 {1 / self.f[i]:.1f} px\n" + "\n".join(f"{n}: {self.y[k][i]:.2f}" for k, _, n in self.SERIES), self)
+
+    def leaveEvent(self, _):
+        self.hover = None; self.update()

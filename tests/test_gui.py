@@ -70,3 +70,12 @@ def test_close_while_running_stops_cleanly(win, monkeypatch, tmp_path):
     win.add_src(sorted(RAW.glob("*.ARW"))[5:11]); win.out.setText(str(tmp_path / "o")); win.start_score(); win.pump(lambda: win.bar.value() >= 1)
     monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.No); win.close(); assert win.isVisible() and win.job
     monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Yes); win.close(); assert not win.isVisible() and win.job is None
+
+
+@real
+def test_verify_tab_shows_result_and_forgets_it_when_selection_changes(win, tmp_path):
+    win.add_src(sorted(RAW.glob("*.ARW"))[:8]); win.out.setText(str(tmp_path / "o")); assert not win.b_verify.isEnabled(); win.start_score(); win.pump(lambda: win.job is None)
+    win.by_cnt.setChecked(True); win.cnt.setValue(3); win.start_verify(); win.pump(lambda: win.job is None); assert "4 枚以上" in win.errs.pop()
+    win.cnt.setValue(8); win.start_verify(); win.pump(lambda: win.job is None); assert not win.errs, win.errs
+    assert "有効" in win.v_head.text() and win.v_table.rowCount() >= 6 and win.tabs.currentIndex() == 4 and len(list((tmp_path / "o").glob("検証_*/verify.png"))) == 1
+    win.cnt.setValue(6); assert win.v_table.rowCount() == 0 and "もう一度" in win.v_head.text()

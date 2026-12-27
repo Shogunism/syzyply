@@ -10,7 +10,7 @@ def main(argv=None):
         from .gui import launch
         return launch(argv[1:])
     p = argparse.ArgumentParser(prog="syzyply", epilog="引数なし、または gui で画面を開く", description="月面 ARW の選別・位置合わせ・スタック")
-    p.add_argument("command", choices=["rank", "run"], help="rank: 評価のみ / run: 画像の生成まで")
+    p.add_argument("command", choices=["rank", "run", "verify"], help="rank: 評価のみ / run: 画像の生成まで / verify: スタッキングの効果を対照実験で検証")
     p.add_argument("input", nargs="+", help="ARW の入ったフォルダ（複数可）"); p.add_argument("-o", "--output", required=True)
     p.add_argument("--config", help="以前の settings.json"); p.add_argument("--cache")
     p.add_argument("--top", type=float, help="採用率 %%"); p.add_argument("--count", type=int, help="採用枚数")
@@ -30,6 +30,9 @@ def main(argv=None):
         cfg.validate()
         if a.command == "run":
             run(a.input, a.output, cfg, a.cache)
+        elif a.command == "verify":
+            from .verify import headline, run_verify
+            print(headline(run_verify(a.input, a.output, cfg, a.cache)[0]))
         else:
             out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
             rows = score_all(a.input, cfg, a.cache or out / "cache"); write_ranking(rows, out / "ranking.csv")

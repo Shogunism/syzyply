@@ -12,7 +12,7 @@ from PySide6.QtCore import QSize, QSortFilterProxyModel, Qt, QTimer
 from PySide6.QtGui import QIcon, QImage, QPalette, QColor, QPixmap
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QGridLayout, QGroupBox,
                                QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton,
-                               QRadioButton, QSlider, QSpinBox, QSplitter, QTableView, QTabWidget, QVBoxLayout, QWidget)
+                               QRadioButton, QSlider, QSpinBox, QSplitter, QTableView, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
 from ..align import shift_field, warp_local
 from ..config import Config
@@ -21,7 +21,8 @@ from ..finish import srgb_encode
 from ..focus import verdict
 from ..pipeline import _paths, rank, run, score_all
 from ..rawio import read_crop
-from .widgets import MUTED, ImageView, RankModel, ScoreChart
+from ..verify import crop_views, headline, save_report, verify
+from .widgets import MUTED, ImageView, RankModel, ScoreChart, SnrChart
 from .worker import Job, Thumbs, to_qimage, view8
 
 METHOD = {"cfa": "生画素を直接", "linear": "線形"}
@@ -79,7 +80,7 @@ class Main(QMainWindow):
         self.include, self.exclude, self.current, self.align = set(), set(), None, None
         self.results, self.thumb_items = {}, {}
         self.tabs = QTabWidget(); self.setCentralWidget(QWidget())
-        for t, w in (("1  読み込み", self._load_tab()), ("2  品質評価", self._quality_tab()), ("3  スタック", self._stack_tab()), ("4  比較・保存", self._compare_tab())):
+        for t, w in (("1  読み込み", self._load_tab()), ("2  品質評価", self._quality_tab()), ("3  スタック", self._stack_tab()), ("4  比較・保存", self._compare_tab()), ("5  効果の検証", self._verify_tab())):
             self.tabs.addTab(w, t)
         self.stage, self.bar = QLabel("ARW の入ったフォルダを追加してください"), QProgressBar()
         self.bar.setRange(0, 1); self.bar.setTextVisible(False); self.bar.setFixedWidth(360)
@@ -236,6 +237,7 @@ class Main(QMainWindow):
         else:
             self.summary.setText("先に「1 読み込み」で評価してください")
             for l in self.info.values(): l.setText("-")
+        self._forget_verify([r["name"] for r in used])
         if fresh: self._fill_grid()
         else: self._mark_grid()
         self._sync_enabled()
@@ -472,6 +474,47 @@ class Main(QMainWindow):
         except OSError as e: return self.error(f"保存できませんでした: {e}")
         self.stage.setText(f"保存しました: {dst}")
 
+    # ---- 5 効果の検証
+    def _verify_tab(self):
+        w = QWidget(); v = QVBoxLayout(w); v.setContentsMargins(0, 12, 0, 6)
+        self.b_verify = button("効果を検証", self.start_verify, True); self.v_head = QLabel("スタッキングが本当に効いたかを、条件を1つずつ変えて測ります"); self.v_head.setStyleSheet("font-size: 16px"); self.v_head.setWordWrap(True)
+        h = QHBoxLayout(); h.addWidget(self.b_verify); h.addSpacing(10); h.addWidget(self.v_head, 1); v.addLayout(h)
+        v.addWidget(note("採用フレームを2組に分け、位置合わせまで別々に行い、両方に共通して写ったものだけを本物の模様として数えます。初回は200枚で2〜3分かかります。"))
+        self.v_table = QTableWidget(0, 4); self.v_table.setHorizontalHeaderLabels(["調べたこと", "判定", "細部のSNR", "内訳"]); self.v_table.verticalHeader().hide(); self.v_table.setShowGrid(False); self.v_table.setWordWrap(True)
+        self.v_table.setEditTriggers(QAbstractItemView.NoEditTriggers); self.v_table.setSelectionMode(QAbstractItemView.NoSelection); self.v_table.setFocusPolicy(Qt.NoFocus); self.v_table.horizontalHeader().setStretchLastSection(True)
+        for c, s in enumerate((170, 110, 90)): self.v_table.setColumnWidth(c, s)
+        self.v_chart = SnrChart(); left = QWidget(); lv = QVBoxLayout(left); lv.setContentsMargins(0, 0, 0, 0); lv.addWidget(self.v_table, 3); lv.addWidget(self.v_chart, 2)
+        right = QWidget(); g = QGridLayout(right); g.setContentsMargins(8, 0, 0, 0); self.v_panes = []
+        for i in range(4):
+            box = QWidget(); bv = QVBoxLayout(box); bv.setContentsMargins(0, 0, 0, 0); lab, view = QLabel(), ImageView(); view.setMinimumSize(160, 160); bv.addWidget(lab); bv.addWidget(view, 1); g.addWidget(box, i // 2, i % 2); self.v_panes.append((lab, view))
+            view.moved.connect(lambda st, k=i: [q.fit_quiet() if st[3] else q.apply(st) for j, (_, q) in enumerate(self.v_panes) if j != k])
+        sp = QSplitter(); sp.addWidget(left); sp.addWidget(right); sp.setSizes([760, 560]); v.addWidget(sp, 1)
+        return w
+
+    def _forget_verify(self, used):
+        """選別が変わったら、以前の選別に対する結論を今のものと誤読させない。"""
+        if used == getattr(self, "v_used", None): return
+        self.v_used = used
+        if self.v_table.rowCount():
+            self.v_table.setRowCount(0); self.v_chart.set_result(None); self.v_head.setText("採用フレームが変わりました。もう一度検証してください")
+            for lab, view in self.v_panes: lab.clear(); view.clear()
+
+    def start_verify(self):
+        try: base = self.base(); cfg = self.config()
+        except (ValueError, OSError) as e: return self.error(self._why(e))
+        rows = copy.deepcopy(self.rows); out = base / f"検証_{sum(r['used'] for r in rows)}枚"
+        def work(log, prog, stop):
+            log("効果の検証"); res, pics = verify(rows, cfg, base / "cache", log, prog, stop); save_report(res, pics, out); return res, crop_views(pics), out
+        self._start(work, self._verified)
+
+    def _verified(self, r):
+        res, views, out = r; self.v_head.setText(headline(res)); self.v_chart.set_result(res); fs = res["findings"]; self.v_table.setRowCount(len(fs))
+        for i, f in enumerate(fs):
+            for c, t in enumerate((f["title"], f["verdict"], f"{f['ratio'][0]:.2f}倍" if f["ratio"] and f["key"] != "blur" else "-", f["text"])): self.v_table.setItem(i, c, QTableWidgetItem(t))
+        self.v_table.resizeRowsToContents()
+        for (lab, view), (t, z) in zip(self.v_panes, views): lab.setText(t); view.set_image(to_qimage(z))
+        self.tabs.setCurrentIndex(4); self.stage.setText(f"検証が終わりました: {out / 'verify.png'}")
+
     # ---- 共通
     def _start(self, fn, done):
         if self.job: return
@@ -500,7 +543,7 @@ class Main(QMainWindow):
         busy, ok = self.job is not None, bool(self.rows); used = sum(r["used"] for r in self.rows)
         for b in (self.b_folder, self.b_files, self.b_remove, self.b_out, self.out): b.setEnabled(not busy)
         self.b_score.setEnabled(bool(self.src) and not busy); self.stop.setEnabled(busy)
-        for b in (self.b_run, self.b_batch): b.setEnabled(ok and used > 0 and not busy)
+        for b in (self.b_run, self.b_batch, self.b_verify): b.setEnabled(ok and used > 0 and not busy)
         self.b_cfg.setEnabled(ok and not busy); self.b_save.setEnabled(self.r_list.currentItem() is not None)
         self.s_used.setText(f"{used}枚を合成します（「2 品質評価」で変更できます）" if ok else "先に「1 読み込み」で評価してください")
 
