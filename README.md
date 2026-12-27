@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="112" alt="Syzyply のロゴ">
+
 # Syzyply
 
 **Align the Moon. Ply the frames.** Stacks RAW bursts into one sharp image.
@@ -7,6 +9,10 @@
 A Windows desktop app (Python) for Sony α7 IV full-disc Moon bursts. It ranks and aligns raw frames, stacks them, and then **tests whether stacking actually helped** with built-in controlled experiments. UI and docs are in Japanese.
 
 月面を連写した ARW から、選別・位置合わせ・スタック・仕上げまでを自動で行う。
+
+**[ダウンロード（Windows 64bit）](https://github.com/Shogunism/syzyply/releases/latest)** — zip を展開して `Syzyply.exe` を開く。Python は不要。
+
+コード署名がないため、初回は「Windows によって PC が保護されました」と出ることがある。「詳細情報」→「実行」で起動する。
 
 ![191枚での検証結果](reports/verify_191.png)
 
@@ -30,7 +36,7 @@ SNR の測り方は、低温電子顕微鏡で使われるフーリエリング�
 
 ## 使い方（画面）
 
-`Syzyply.bat` をダブルクリックする。
+`Syzyply.exe`（ソースから使う場合は `Syzyply.bat`）をダブルクリックする。
 
 1. **読み込み**: ARW のフォルダを追加（ドロップも可）し、出力先を決めて「読み込んで評価」。
 2. **品質評価**: 採用率か枚数を決める。表のチェックで 1 枚ずつ変更でき、その変更は採用率を動かしても残る。
@@ -43,7 +49,7 @@ SNR の測り方は、低温電子顕微鏡で使われるフーリエリング�
 
 ## 使い方（コマンド）
 
-画面と同じ処理で、同じ設定なら出力も完全に一致する。
+画面と同じ処理で、同じ設定なら出力の画素も完全に一致する。ダウンロード版では `.venv\Scripts\python -m syzyply` を `syzyply-cli.exe` に読み替える。
 
 ```powershell
 .venv\Scripts\python -m syzyply run <ARWフォルダ> [<別のフォルダ> ...] -o <出力先>
@@ -96,7 +102,7 @@ SNR の測り方は、低温電子顕微鏡で使われるフーリエリング�
 - 焦点距離の違う素材の混在は未検証。
 - ノイズの初期値は ISO250 の実測で、他の ISO へは比例で換算している（未検証）。
 
-## 環境を作る
+## ソースから使う
 
 Windows 11 と Python 3.12 で動作を確認している。
 
@@ -112,8 +118,26 @@ py -3.12 -m venv .venv
 
 `data/` は公開していないので、実写を使うテストは自動で飛ばされる。
 
+### 配布版を作る
+
+`syzyply/__init__.py` の版と `packaging/RELEASE_NOTES.md` を更新し、`v0.1.0` のようなタグを push すると、GitHub Actions がテスト・exe 化・動作確認をして Releases に公開する。手元で作る場合:
+
+```powershell
+.venv\Scripts\python -m pip install pyinstaller==6.22.3
+```
+
+```powershell
+.venv\Scripts\python packaging\build.py
+```
+
+アイコンは `assets/logo.svg` から `scripts/make_icon.py` で作る。
+
+## ロゴ
+
+皆既月食の連続写真をもとにした。欠けていく月と満ちていく月が **S** を描き、その間に皆既の赤い月が一直線に並ぶ（*syzygy*）。
+
 ## ライセンス
 
-[MIT](LICENSE)。依存ライブラリはそれぞれのライセンスに従い、このリポジトリには同梱していない。主なもの: PySide6（LGPL-3.0 / GPL）、rawpy（MIT、LibRaw を含む）、OpenCV（Apache-2.0）、NumPy・SciPy・tifffile（BSD）。実行ファイルにまとめて配布する場合は、特に PySide6 と LibRaw の条件を確認すること。
+[MIT](LICENSE)。依存ライブラリはそれぞれのライセンスに従う。ダウンロード版には PySide6 / Qt（LGPL-3.0）や LibRaw（LGPL-2.1 / CDDL-1.0）などを同梱していて、一覧とソースの入手先は [THIRD_PARTY.md](packaging/THIRD_PARTY.md) にある。
 
 不具合や提案は Issue へ。評価指標は `syzyply/metrics.py` に `@metric` を付けた関数を足すだけで追加できる。

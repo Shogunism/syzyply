@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComb
                                QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton,
                                QRadioButton, QSlider, QSpinBox, QSplitter, QTableView, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
+from .. import __version__
 from ..align import shift_field, warp_local
 from ..config import Config
 from ..develop import green_linear
@@ -75,7 +76,7 @@ def row(*ws, stretch=True):
 class Main(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Syzyply"); self.resize(1360, 860); self.setAcceptDrops(True)
+        self.setWindowTitle(f"Syzyply {__version__}"); self.resize(1360, 860); self.setAcceptDrops(True)
         self.cfg, self.src, self.rows, self.job, self.thumbs = Config(), [], [], None, None
         self.include, self.exclude, self.current, self.align = set(), set(), None, None
         self.results, self.thumb_items = {}, {}
@@ -564,7 +565,10 @@ def make_app(argv=()):
     app = QApplication.instance() or QApplication(["Syzyply", *argv]); app.setStyle("Fusion"); app.setStyleSheet(STYLE)
     p = QPalette()
     for r, c in ((QPalette.Window, "#222222"), (QPalette.WindowText, "#efefef"), (QPalette.Base, "#191919"), (QPalette.Text, "#efefef"), (QPalette.Button, "#333333"), (QPalette.ButtonText, "#efefef"), (QPalette.Highlight, "#1f6fc9"), (QPalette.PlaceholderText, "#808080")): p.setColor(r, QColor(c))
-    app.setPalette(p); return app
+    app.setPalette(p); app.setWindowIcon(QIcon(str(Path(__file__).with_name("syzyply.ico"))))
+    if sys.platform == "win32":  # タスクバーで python.exe のアイコンにまとめられないようにする
+        import ctypes; ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Shogunism.Syzyply")
+    return app
 
 
 def main(argv):

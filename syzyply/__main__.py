@@ -1,5 +1,6 @@
 import argparse, sys
 from pathlib import Path
+from . import __version__
 from .config import Config
 from .pipeline import run, score_all, write_ranking
 
@@ -9,6 +10,11 @@ def main(argv=None):
     if not argv or argv[0] == "gui":
         from .gui import launch
         return launch(argv[1:])
+    if argv[0] == "selfcheck":
+        from .selfcheck import selfcheck
+        return selfcheck()
+    if argv[0] == "--version":
+        print(f"Syzyply {__version__}"); return 0
     p = argparse.ArgumentParser(prog="syzyply", epilog="引数なし、または gui で画面を開く", description="月面 ARW の選別・位置合わせ・スタック")
     p.add_argument("command", choices=["rank", "run", "verify"], help="rank: 評価のみ / run: 画像の生成まで / verify: スタッキングの効果を対照実験で検証")
     p.add_argument("input", nargs="+", help="ARW の入ったフォルダ（複数可）"); p.add_argument("-o", "--output", required=True)

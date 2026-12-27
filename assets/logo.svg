@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Syzyply">
+<!-- 皆既の前と後の月が S を描き、間に皆既の月が一直線に並ぶ (syzygy + ply) -->
+<rect width="256" height="256" rx="56" fill="#141824"/>
+<path fill="#f2ead8" d="M151.23 141.04A64 64 0 1 1 192.37 58.76A46 46 0 0 0 151.23 141.04Z"/>
+<path fill="#f2ead8" d="M104.77 114.96A64 64 0 1 1 63.63 197.24A46 46 0 0 0 104.77 114.96Z"/>
+<circle cx="128" cy="128" r="41" fill="#141824" />
+<circle cx="128" cy="128" r="32" fill="#d0603a" />
+
+</svg>

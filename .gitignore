@@ -5,6 +5,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 output/
+.venv-build/
+build/
+dist/
 
 # 再生成できる大きな検証物 (scripts/v6_stack.py, scripts/make_blind.py)
 reports/stacks/
