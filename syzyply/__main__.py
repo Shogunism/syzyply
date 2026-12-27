@@ -7,6 +7,8 @@ from .pipeline import run, score_all, write_ranking
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    for f in (sys.stdout, sys.stderr):  # 日本語を表せない環境 (英語版 Windows のパイプなど) でも止まらない
+        if hasattr(f, "reconfigure"): f.reconfigure(errors="replace")
     if not argv or argv[0] == "gui":
         from .gui import launch
         return launch(argv[1:])

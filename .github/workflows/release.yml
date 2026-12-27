@@ -34,7 +34,8 @@ jobs:
       - name: 配布物の動作確認
         run: |
           python -c "import glob, zipfile; zipfile.ZipFile(glob.glob('dist/*.zip')[0]).extractall('check')"
-          check/Syzyply/syzyply-cli.exe selfcheck
+          check/Syzyply/syzyply-cli.exe selfcheck > selfcheck.log 2>&1 || { cat selfcheck.log; echo "::error::$(tail -n 3 selfcheck.log | tr '\r\n' '  ')"; exit 1; }
+          cat selfcheck.log
       - uses: actions/upload-artifact@v7
         with:
           name: Syzyply-windows-x64

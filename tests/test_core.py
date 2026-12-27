@@ -50,3 +50,10 @@ def test_register_handles_any_rotation_and_position():
         est, _ = register(t, green_linear(cfa), C, (C[0] + 2.3 - i + .4, C[1] + 1.7 * i - 4 - .4), RAD)
         p = np.array([[256, 100, 1], [400, 256, 1], [256, 400, 1.0]])
         assert np.abs(p @ est.T - p @ M.T).max() < 0.1, deg
+
+
+def test_cli_survives_non_japanese_stdout():
+    import os, subprocess, sys
+    from pathlib import Path
+    r = subprocess.run([sys.executable, "-m", "syzyply", "--help"], cwd=Path(__file__).resolve().parents[1], capture_output=True, env={**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"})
+    assert r.returncode == 0, r.stderr
