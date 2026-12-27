@@ -15,12 +15,12 @@
 zip を展開して `Syzyply.exe` を開くだけ。Python はいりません。
 署名を付けていないので、初回は「Windows によって PC が保護されました」と出ることがあります。「詳細情報」→「実行」で開けます。
 
-### [Mac 版（お試し）](https://github.com/Shogunism/syzyply/releases/tag/mac-v0.3.0-beta.1)
+### [Mac 版（お試し）](https://github.com/Shogunism/syzyply/releases/tag/mac-v0.4.0-beta.1)
 
-**Apple Silicon（M1 以降）・macOS 15 以降**で動きます。Intel の Mac では動きません。中身は 0.3.0 なので、NEF にはまだ対応していません。
+**Apple Silicon（M1 以降）・macOS 15 以降**で動きます。Intel の Mac では動きません。中身は Windows 版の 0.4.0 と同じです。
 zip を展開して `Syzyply.app` を開きます。初回は警告が出るので、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で許可してください。
 
-作者が Mac を持っていないので、確かめたのは GitHub 上の Mac と合成した月の写真だけです。本物の ARW で動いたかどうか、[Issue](https://github.com/Shogunism/syzyply/issues) で教えてもらえると助かります。
+作者が Mac を持っていないので、確かめたのは GitHub 上の Mac と合成した月の写真だけです。本物の ARW や NEF で動いたかどうか、[Issue](https://github.com/Shogunism/syzyply/issues) で教えてもらえると助かります。
 
 ![Syzyply の画面](assets/screenshot.png)
 
@@ -103,7 +103,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python packaging\build.py
 ```
 
-Mac 版は `mac-v0.3.0-beta.1` のようなタグで、お試し版として公開されます。`mac` ブランチに push すると、公開せずに試せます。
+Mac 版は `mac-v0.4.0-beta.1` のようなタグで、お試し版として公開されます。`mac` ブランチに push すると、公開せずに試せます。
 
 アイコンは `assets/logo.svg` から `scripts/make_icon.py` で作っています。
 
