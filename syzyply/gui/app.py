@@ -22,7 +22,7 @@ from ..develop import green_linear
 from ..finish import srgb_encode
 from ..focus import verdict
 from ..pipeline import _paths, rank, run, score_all
-from ..rawio import read_crop
+from ..rawio import RAW_EXTS, read_crop
 from ..verify import crop_views, headline, save_report, verify
 from .widgets import MARK, MUTED, ImageView, RankModel, ScoreChart, SnrChart, focus_grade, tint, verdict_grade
 from .worker import Job, Thumbs, to_qimage, view8
@@ -87,7 +87,7 @@ class Main(QMainWindow):
         self.tabs = QTabWidget(); self.setCentralWidget(QWidget())
         for t, w in (("1  読み込み", self._load_tab()), ("2  品質評価", self._quality_tab()), ("3  スタック", self._stack_tab()), ("4  比較・保存", self._compare_tab()), ("5  効果の検証", self._verify_tab())):
             self.tabs.addTab(w, t)
-        self.stage, self.bar = QLabel("ARW の入ったフォルダを追加してください"), QProgressBar()
+        self.stage, self.bar = QLabel("RAW（ARW / NEF）の入ったフォルダを追加してください"), QProgressBar()
         self.bar.setRange(0, 1); self.bar.setTextVisible(False); self.bar.setFixedWidth(360)
         self.stop = button("中断", self.cancel, tip="終わったフレームは残るので、次は続きから始まります")
         v = QVBoxLayout(self.centralWidget()); v.setContentsMargins(12, 8, 12, 10); v.addWidget(self.tabs, 1)
@@ -106,7 +106,7 @@ class Main(QMainWindow):
         v.addSpacing(8); v.addWidget(QLabel("出力先"))
         self.out = QLineEdit(); self.out.setPlaceholderText("結果と作業データを置くフォルダ")
         self.b_out = button("選ぶ", self.pick_out); hh = QHBoxLayout(); hh.addWidget(self.out, 1); hh.addWidget(self.b_out); v.addLayout(hh)
-        v.addWidget(note("元の ARW は読み取るだけで、変更しません。作業データは 200 枚で約 2GB です。"))
+        v.addWidget(note("元の RAW は読み取るだけで、変更しません。作業データは 200 枚で約 2GB です。"))
         self.b_score = button("読み込んで評価", self.start_score, True); v.addSpacing(6); v.addWidget(self.b_score)
         g = QGroupBox("撮影情報"); f = QFormLayout(g); self.info = {}
         for k in ("枚数", "カメラ", "レンズ", "焦点距離", "露出", "撮影時刻", "ピント"):
@@ -120,19 +120,19 @@ class Main(QMainWindow):
         return w
 
     def add_folder(self):
-        d = QFileDialog.getExistingDirectory(self, "ARW の入ったフォルダ")
+        d = QFileDialog.getExistingDirectory(self, "RAW（ARW / NEF）の入ったフォルダ")
         if d: self.add_src([d])
 
     def add_files(self):
-        self.add_src(QFileDialog.getOpenFileNames(self, "ARW ファイル", "", "Sony RAW (*.arw *.ARW)")[0])
+        self.add_src(QFileDialog.getOpenFileNames(self, "RAW ファイル", "", "RAW (*.arw *.ARW *.nef *.NEF)")[0])
 
     def add_src(self, paths):
         bad = []
         for p in map(Path, paths):
             if p.resolve() in [q.resolve() for q in self.src]: continue
-            if p.is_dir() and any(q.suffix.lower() == ".arw" for q in p.iterdir()) or p.is_file() and p.suffix.lower() == ".arw": self.src.append(p)
+            if p.is_dir() and any(q.suffix.lower() in RAW_EXTS for q in p.iterdir()) or p.is_file() and p.suffix.lower() in RAW_EXTS: self.src.append(p)
             else: bad.append(p.name)
-        if bad: self.error("ARW が見つからないため追加しませんでした: " + "、".join(bad))
+        if bad: self.error("RAW（ARW / NEF）が見つからないため追加しませんでした: " + "、".join(bad))
         self._src_changed()
 
     def remove_src(self):
@@ -145,7 +145,7 @@ class Main(QMainWindow):
         # 入力が変わったら古い評価は使わせない
         self._set_rows([]); self.include.clear(); self.exclude.clear(); self.info["枚数"].setText("-")
         if self.src:
-            try: n = len(_paths(self.src)); self.info["枚数"].setText(f"{n}枚（未評価）"); self.stage.setText(f"{n}枚の ARW があります。「読み込んで評価」を押してください")
+            try: n = len(_paths(self.src)); self.info["枚数"].setText(f"{n}枚（未評価）"); self.stage.setText(f"{n}枚の RAW があります。「読み込んで評価」を押してください")
             except (ValueError, OSError) as e: self.error(str(e))
         self._sync_enabled()
 

@@ -14,7 +14,7 @@ import numpy as np
 from . import align as al, finish as fin
 from .config import Config
 from .develop import green_linear
-from .pipeline import CHUNKS, _align, _each, _fnumber, _init, _key, _norm, score_all
+from .pipeline import CHUNKS, _align, _each, _fnumber, _init, _key, _norm, pixel_of, score_all
 from .rawio import read_crop
 
 SIDE = 768            # 月の円盤に内接する正方形。縁の強い段差を測定に混ぜない
@@ -185,18 +185,18 @@ def verify(rows, cfg=None, cache="cache", log=print, progress=None, cancel=None)
     out["null"] = dict(label="陰性対照（片方を180度回す）", frames=0, **null)
     res = dict(band_px=[1 / BAND[1], 1 / BAND[0]], freq=f.tolist(), halves=[len(h) for h in good], link_cc=cc, conditions=out, findings=findings(out))
     # 1 枚とスタックに「同じ」復元フィルタをかけた比較画像。違いはフレームの重ね合わせだけになる
-    fn = _fnumber(rows[0]["exif"]) or 8.0; es = np.nanmedian([r["edge_sigma"] for r in rows if r["used"]])
-    sig = cfg.psf_sigma or float(np.sqrt(max(es ** 2 - (.42 * .55 * fn / cfg.pixel_um) ** 2 - 1 / 12, .05)))
-    full = out["full"]; g = gain(f, full["S"], full["N"], fn, sig, cfg); S, N1, Nf = (np.array(v) for v in (full["S"], out["n1"]["N"], full["N"]))
+    fn = _fnumber(rows[0]["exif"]) or 8.0; px = pixel_of(rows); es = np.nanmedian([r["edge_sigma"] for r in rows if r["used"]])
+    sig = cfg.psf_sigma or float(np.sqrt(max(es ** 2 - (.42 * .55 * fn / px) ** 2 - 1 / 12, .05)))
+    full = out["full"]; g = gain(f, full["S"], full["N"], fn, sig, cfg, px); S, N1, Nf = (np.array(v) for v in (full["S"], out["n1"]["N"], full["N"]))
     res["restored_noise"] = dict(single=float(np.sqrt((N1 * g * g * f).sum() / (S * g * g * f).sum())), stack=float(np.sqrt((Nf * g * g * f).sum() / (S * g * g * f).sum())))
     s, F = img["n1"][0], (A + B) / 2; pics = dict(single=s, single_restored=restore(s, f, g), stack=F, stack_restored=restore(F, f, g))
     for v in res["findings"]: log(f"  [{v['verdict']}] {v['title']}: {v['text']}")
     return res, pics
 
 
-def gain(f, S, N, fn, sig, cfg):
+def gain(f, S, N, fn, sig, cfg, px=5.12):
     snr = np.maximum(S, 0) / np.maximum(N, 1e-12); w = np.minimum.accumulate(snr / (1 + snr)) * np.clip(2 * np.minimum.accumulate(snr), 0, 1)
-    v = np.clip(f * .55 * fn / cfg.pixel_um, 0, 1); H = 2 / np.pi * (np.arccos(v) - v * np.sqrt(1 - v * v)) * np.sinc(f) * np.exp(-2 * (np.pi * sig * f) ** 2)
+    v = np.clip(f * .55 * fn / px, 0, 1); H = 2 / np.pi * (np.arccos(v) - v * np.sqrt(1 - v * v)) * np.sinc(f) * np.exp(-2 * (np.pi * sig * f) ** 2)
     g = np.minimum(1 / np.maximum(H, 1e-3), cfg.max_gain) * w; g[f < .01] = 1
     return g
 

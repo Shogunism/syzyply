@@ -104,16 +104,16 @@ def write_png(path, rgb16):
     buf.tofile(str(path))
 
 
-def write_dng(path, cam, white, xyz_to_cam, neutral, model, meta):
+def write_dng(path, cam, white, xyz_to_cam, neutral, model, meta, make="SONY"):
     """色変換とホワイトバランスの前の画像を、16bit のリニア DNG（デモザイク済みの RAW）で書く。cam は H x W x 3。"""
     black, top = 1024, 65535  # 黒を浮かせ、0 付近のノイズの負の側を残す
     peak = max(float(cam.max()), white * .25)  # 一番明るい画素も白飛びさせず、差は BaselineExposure で戻す
     v = np.round(np.clip(cam / peak * (top - black) + black, 0, top)).astype(np.uint16)
     rat = lambda a, d: [int(q) for x in np.ravel(a) for q in (round(float(x) * d), d)]
-    n = np.asarray(neutral, float); n = n / n.max(); name = f"Sony {model}" if model else "Syzyply"
+    n = np.asarray(neutral, float); n = n / n.max(); name = (f"Sony {model}" if make == "SONY" else model) if model else "Syzyply"
     tags = [(50706, 1, 4, bytes([1, 4, 0, 0]), True), (50707, 1, 4, bytes([1, 1, 0, 0]), True), (50708, 2, None, name, True),
             (50714, 3, 3, [black] * 3, True), (50717, 3, 3, [top] * 3, True),
             (50721, 10, 9, rat(np.asarray(xyz_to_cam)[:3], 10000), True), (50778, 3, 1, 21, True),  # 21 = D65
             (50728, 5, 3, rat(n, 1000000), True), (50730, 10, 1, rat(np.log2(peak / white), 10000), True), (274, 3, 1, 1, True)]
-    if model: tags += [(271, 2, None, "SONY", True), (272, 2, None, model, True)]
+    if model: tags += [(271, 2, None, make, True), (272, 2, None, model, True)]
     tifffile.imwrite(path, v, photometric=34892, planarconfig="contig", byteorder="<", software="Syzyply", description=meta, metadata=None, extratags=tags)

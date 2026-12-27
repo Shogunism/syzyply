@@ -1,4 +1,4 @@
-"""ARW の読み取り（常に読み取り専用）と月の切り出し。"""
+"""RAW（ソニー ARW・ニコン NEF）の読み取り（常に読み取り専用）と月の切り出し。"""
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -7,6 +7,7 @@ import exifread
 import numpy as np
 import rawpy
 
+RAW_EXTS = (".arw", ".nef")
 CROP = 1344  # 月の直径 約1140px に余白を加えた偶数サイズ
 
 
@@ -18,13 +19,15 @@ class MoonCrop:
     radius: float
     black: float
     white: float
+    width: int = 0       # 元の画像の幅（画素の大きさを求めるのに使う）
 
 
 def read_exif(path):
     with open(path, "rb") as f:
         t = exifread.process_file(f, details=False)
     keys = ["Image Model", "EXIF DateTimeOriginal", "EXIF SubSecTimeOriginal", "EXIF ExposureTime",
-            "EXIF FNumber", "EXIF ISOSpeedRatings", "EXIF FocalLength", "EXIF LensModel"]
+            "EXIF FNumber", "EXIF ISOSpeedRatings", "EXIF FocalLength", "EXIF LensModel",
+            "Image Make", "EXIF FocalLengthIn35mmFilm"]
     return {k.split(" ", 1)[1]: str(t.get(k, "")) for k in keys}
 
 
@@ -49,16 +52,35 @@ def fit_limb(img, thr):
     return s[1], s[0], r  # y, x, r
 
 
+def _bayer(r):
+    """機種ごとの違いをそろえ、左上が赤の RGGB・14bit 相当・全色同じ黒レベルにする。戻り値は (画素, 黒, 白, ずらした量)。"""
+    v = r.raw_image_visible
+    if v is None or v.ndim != 2 or r.raw_pattern is None:
+        raise ValueError("縮小 RAW（RAW S / sNEF など）には対応していません。カメラの設定を通常の RAW（サイズ L）にしてください")
+    names = "".join(chr(r.color_desc[i]) for i in r.raw_pattern.ravel()); shift = {"RGGB": (0, 0), "GRBG": (0, 1), "GBRG": (1, 0), "BGGR": (1, 1)}.get(names)
+    if r.raw_pattern.shape != (2, 2) or shift is None: raise ValueError("対応していないカラー配列です")
+    if not np.any(r.rgb_xyz_matrix[:3]): raise ValueError("この機種の色の情報がないため、処理できません")
+    lv, black, white = r.black_level_per_channel, float(np.mean(r.black_level_per_channel)), float(r.white_level)
+    if len(set(lv)) > 1:
+        black = float(round(black)); w = v.astype(np.int32)
+        for (a, b), i in np.ndenumerate(r.raw_pattern): w[a::2, b::2] += int(black) - int(lv[i])
+        v = np.clip(w, 0, 65535).astype(np.uint16)
+    k = max(1, round(16383 / white))
+    if k > 1: v = np.minimum(v.astype(np.uint32) * k, 65535).astype(np.uint16); black, white = black * k, white * k  # 12bit などの記録
+    return v[shift[0]:, shift[1]:], black, white, shift
+
+
 def load_crop(path, size=CROP):
-    with rawpy.imread(str(path)) as r:
-        v = r.raw_image_visible
-        if r.raw_pattern.tolist() != [[0, 1], [3, 2]]:
-            raise ValueError("想定外のベイヤー配列")
-        black, white = float(np.mean(r.black_level_per_channel)), float(r.white_level)
+    """月を切り出す。size=None なら月が収まる大きさにする（ノイズの測定用）。"""
+    try: r = rawpy.imread(str(path)); r.raw_type  # noqa: B018  ここで中身の形式まで読めるかが分かる
+    except rawpy.LibRawFileUnsupportedError: raise ValueError("この形式の RAW は読めません（ニコンの高効率 RAW には対応していません）") from None
+    with r:
+        v, black, white, shift = _bayer(r)
         g = v[0::2, 1::2].astype(np.float32) - black
         thr = 0.25 * np.percentile(g[g > 60], 50) if (g > 60).any() else 60
         cy, cx, rad = fit_limb(g, thr)
         cy, cx, rad = cy * 2, cx * 2 + 1, rad * 2
+        size = size or max(CROP, int(2 * rad + 190) // 64 * 64 + 64)
         y0, x0 = (int(round(c - size / 2)) // 2 * 2 for c in (cy, cx))
         H, W = v.shape
         if min(cy - rad, cx - rad) < 2 or cy + rad > H - 3 or cx + rad > W - 3:
@@ -69,8 +91,8 @@ def load_crop(path, size=CROP):
         cfa = np.full((size, size), int(black), v.dtype)
         ya, xa, yb, xb = max(y0, 0), max(x0, 0), min(y0 + size, H), min(x0 + size, W)
         cfa[ya - y0:yb - y0, xa - x0:xb - x0] = v[ya:yb, xa:xb]
-        return MoonCrop(cfa, (y0, x0),
-                        (cy - y0, cx - x0), rad, black, white)
+        return MoonCrop(cfa, (y0 + shift[0], x0 + shift[1]),
+                        (cy - y0, cx - x0), rad, black, white, r.sizes.width)
 
 
 def save_crop(path, c):

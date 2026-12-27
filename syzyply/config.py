@@ -23,8 +23,8 @@ class Config:
     method: str = "auto"          # cfa: 生画素を直接積む / linear: 1枚ごとに線形デモザイク / auto
     combine: str = "mean"         # mean / weighted / sigma / median（後ろ2つは linear のみ）
     scale: float = 1.0
-    # ノイズモデル: 分散[DN^2] = noise_gain*信号 + noise_read（ISO250 の実測。ISO に比例させる）
-    noise_gain: float = 0.655
+    # ノイズモデル: 分散[DN^2] = noise_gain*信号 + noise_read（ISO に比例させる）。noise_gain が 0 なら機種と写真から自動
+    noise_gain: float = 0.0
     noise_read: float = 6.0
     noise_iso: int = 250
     # 仕上げ
@@ -33,7 +33,7 @@ class Config:
     max_gain: float = 6.0
     white_balance: str = "moon"   # moon: 月面全体の平均を無彩色にする / daylight: カメラの昼光
     tone_gamma: float = 1.5       # final のコントラスト。1 で無調整（stack_linear には影響しない）
-    pixel_um: float = 5.12
+    pixel_um: float = 0.0         # 画素の間隔 [um]。0 なら機種と撮影情報から自動
     workers: int = 6
 
     def save(self, path):
@@ -42,6 +42,7 @@ class Config:
     @classmethod
     def load(cls, path):
         d = json.loads(Path(path).read_text(encoding="utf8"))
+        if d.get("pixel_um") == 5.12 and d.get("noise_gain") == .655: d.update(pixel_um=0.0, noise_gain=0.0)  # 0.3.0 までの標準値（α7 IV 専用）
         bad = set(d) - {f.name for f in fields(cls)}
         if bad:
             raise ValueError(f"不明な設定: {sorted(bad)}")

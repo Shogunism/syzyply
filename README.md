@@ -4,11 +4,11 @@
 
 **Align the Moon. Ply the frames.**
 
-月を連写した RAW（ARW）を放り込むと、いい写真を選んで、ぴったり重ねて、くっきりした1枚に仕上げる Windows アプリです（Mac 版もお試し中）。自分の α7 IV で撮った満月をきれいに仕上げたくて作りました。
+月を連写した RAW（ソニーの ARW、ニコンの NEF）を放り込むと、いい写真を選んで、ぴったり重ねて、くっきりした1枚に仕上げる Windows アプリです（Mac 版もお試し中）。自分の α7 IV で撮った満月をきれいに仕上げたくて作りました。
 
 読みは「シジプライ」。*syzygy*（天体が一直線に並ぶこと）+ *ply*（重ねた層）です。母音字はありません。
 
-*A Windows app (Apple Silicon Mac beta available) that picks, aligns and stacks Moon bursts shot on a Sony α7 IV. The UI is in Japanese.*
+*A Windows app (Apple Silicon Mac beta available) that picks, aligns and stacks Moon bursts (Sony ARW / Nikon NEF). The UI is in Japanese.*
 
 ### [ダウンロード（Windows 64bit）](https://github.com/Shogunism/syzyply/releases/latest)
 
@@ -17,7 +17,7 @@ zip を展開して `Syzyply.exe` を開くだけ。Python はいりません。
 
 ### [Mac 版（お試し）](https://github.com/Shogunism/syzyply/releases/tag/mac-v0.3.0-beta.1)
 
-**Apple Silicon（M1 以降）・macOS 15 以降**で動きます。Intel の Mac では動きません。
+**Apple Silicon（M1 以降）・macOS 15 以降**で動きます。Intel の Mac では動きません。中身は 0.3.0 なので、NEF にはまだ対応していません。
 zip を展開して `Syzyply.app` を開きます。初回は警告が出るので、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で許可してください。
 
 作者が Mac を持っていないので、確かめたのは GitHub 上の Mac と合成した月の写真だけです。本物の ARW で動いたかどうか、[Issue](https://github.com/Shogunism/syzyply/issues) で教えてもらえると助かります。
@@ -31,11 +31,11 @@ zip を展開して `Syzyply.app` を開きます。初回は警告が出るの�
 - **良し悪しがひと目で分かる** — 良い値は緑の ▲、悪い値は赤の ▼
 - **本当に効いたか確かめられる** — 1枚だけの場合と比べて、重ねた効果を数字と画像で見せます
 - **レタッチ用に書き出し** — シャープ化前の 16bit TIFF と DNG も出せます
-- **元の写真はそのまま** — ARW は読むだけで、書き換えません
+- **元の写真はそのまま** — RAW は読むだけで、書き換えません
 
 ## 使い方
 
-1. **読み込み** — ARW のフォルダを追加して、「読み込んで評価」
+1. **読み込み** — RAW のフォルダを追加して、「読み込んで評価」
 2. **品質評価** — 気になる写真があれば、チェックを付け外し
 3. **スタック** — 「おまかせで合成」
 4. **比較・保存** — 見比べて、気に入ったものを保存
@@ -57,14 +57,16 @@ zip を展開して `Syzyply.app` を開きます。初回は警告が出るの�
 ### コマンドでも使えます
 
 ```powershell
-.\syzyply-cli.exe run --auto <ARWフォルダ> -o <出力先>
+.\syzyply-cli.exe run --auto <RAWフォルダ> -o <出力先>
 ```
 
 Mac では `Syzyply.app/Contents/MacOS/Syzyply` が同じ役目をします。`--auto` を外すと標準の設定で合成します。おすすめを見るだけなら `advise`、効果の検証だけなら `verify`、写真の評価だけなら `rank`。細かいオプションは `--help` で見られます。
 
 ## 気をつけてほしいこと
 
-- 実際の写真で動作を確認したのは、Windows 11 と α7 IV、600mm 前後で撮った月だけです
+- 実際の写真で動作を確認したのは、Windows 11 で、α7 IV（600mm 前後）とニコン D5300（500mm）で撮った満月だけです
+- 縮小 RAW（RAW S / sNEF）は読めません。カメラの設定を通常の RAW（サイズ L）にしてください。ニコンの高効率 RAW（HE / HE★）も、試せていませんが、おそらく読めません
+- 違う機種の写真は一緒に重ねられません
 - 同じ夜に撮った写真どうしを重ねてください。別の日だと月の欠け方や向きが変わるので、うまく合わないと思います
 - 月が画面の端で切れている写真は自動で外れます
 
@@ -109,7 +111,7 @@ Mac 版は `mac-v0.3.0-beta.1` のようなタグで、お試し版として公�
 
 ## 似たソフト
 
-月や惑星のスタックなら、[AutoStakkert!](https://www.autostakkert.com/) や [PlanetarySystemStacker](https://github.com/Rolf-Hempel/PlanetarySystemStacker)、[Siril](https://siril.readthedocs.io/en/latest/preprocessing/multipoint.html) が定番で、機能も実績もあちらが上です。Syzyply は「α7 IV の ARW をそのまま入れて、おまかせで仕上げる」ことに絞っています。
+月や惑星のスタックなら、[AutoStakkert!](https://www.autostakkert.com/) や [PlanetarySystemStacker](https://github.com/Rolf-Hempel/PlanetarySystemStacker)、[Siril](https://siril.readthedocs.io/en/latest/preprocessing/multipoint.html) が定番で、機能も実績もあちらが上です。Syzyply は「カメラの RAW をそのまま入れて、おまかせで仕上げる」ことに絞っています。
 
 2組に分けて測る方法は、[lucky-snr](https://github.com/ecaglioti/lucky-snr) が先に公開しています。
 

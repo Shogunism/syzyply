@@ -90,7 +90,7 @@ def test_crop_near_frame_edge(monkeypatch, cy, cx, ok):
     class Fake(NS):
         def __enter__(s): return s
         def __exit__(s, *a): pass
-    monkeypatch.setattr(rawio.rawpy, "imread", lambda p: Fake(raw_image_visible=v, raw_pattern=np.array([[0, 1], [3, 2]]), black_level_per_channel=[512] * 4, white_level=16383))
+    monkeypatch.setattr(rawio.rawpy, "imread", lambda p: Fake(raw_image_visible=v, raw_pattern=np.array([[0, 1], [3, 2]]), black_level_per_channel=[512] * 4, white_level=16383, color_desc=b"RGBG", raw_type=0, rgb_xyz_matrix=np.eye(4, 3), sizes=NS(width=7028)))
     if not ok:
         with pytest.raises(ValueError): rawio.load_crop("x")
         return

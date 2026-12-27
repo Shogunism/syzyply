@@ -1,7 +1,7 @@
 """読み込み -> 評価 -> 選別 -> 位置合わせ -> 合成 -> 仕上げ。
 
 フレーム単位の結果はすべてキャッシュするので、中断しても続きから再開する。
-原本の ARW は読み取りでしか開かない。
+原本の RAW は読み取りでしか開かない。
 """
 import hashlib, json, os, time
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
@@ -13,11 +13,12 @@ import numpy as np
 import rawpy
 
 from . import align as al, finish as fin
+from .camera import KNOWN, profile
 from .config import VERSION, Config
 from .develop import green_linear
 from .focus import edge_sigma, ideal_sigma, verdict
 from .metrics import REGISTRY, evaluate, noise_gain
-from .rawio import load_crop, read_crop, read_exif, save_crop
+from .rawio import CROP, RAW_EXTS, load_crop, read_crop, read_exif, save_crop
 from .stack import channel_linear, frame_contribution, robust_combine
 
 
@@ -61,19 +62,20 @@ def _fnumber(ex):
 
 
 def _score(job):
-    src, cdir, nz = job
-    st = src.stat(); key = _key("score", src.name, st.st_size, st.st_mtime_ns, nz, sorted(REGISTRY))
-    out, crop = cdir / f"{src.stem}.{key}.json", cdir / f"{src.stem}.{_key('crop', src.name, st.st_size, st.st_mtime_ns)}.npz"
+    src, cdir, cam = job; nz, size, px = cam["noise"], cam["size"], cam["pixel_um"]
+    ks, kp = [size] if size != CROP else [], [px] if px != KNOWN["ILCE-7M4"]["pixel_um"] else []  # α7 IV の以前のキャッシュはそのまま使える
+    st = src.stat(); key = _key("score", src.name, st.st_size, st.st_mtime_ns, nz, sorted(REGISTRY), *ks, *kp)
+    out, crop = cdir / f"{src.stem}.{key}.json", cdir / f"{src.stem}.{_key('crop', src.name, st.st_size, st.st_mtime_ns, *ks)}.npz"
     if out.exists() and crop.exists():
         return json.loads(out.read_text(encoding="utf8"))
     r = dict(name=src.stem, crop=str(crop), key=key, ok=False)
     try:
-        if not crop.exists(): save_crop(crop, load_crop(src))
+        if not crop.exists(): save_crop(crop, load_crop(src, size))
         c = read_crop(crop); g = green_linear(c.cfa, c.black); m = al.disk_mask(g.shape, c.center, c.radius * .9)
         ex = read_exif(src); mean = float(g[m].mean()); s = 700 / mean
         iso = float(ex["ISOSpeedRatings"] or nz[2]); nv = (nz[0] * iso / nz[2] * mean + nz[1]) * s * s
         fn = _fnumber(ex); es = edge_sigma(c.cfa.astype(np.float32) - c.black, c.center, c.radius)
-        r.update(ok=True, digest=hashlib.sha256(c.cfa.tobytes()).hexdigest(), exif=ex, edge_sigma=es, focus_ratio=es / ideal_sigma(fn) if fn else float("nan"), mean=mean, center=[float(v) for v in c.center], radius=c.radius,
+        r.update(ok=True, digest=hashlib.sha256(c.cfa.tobytes()).hexdigest(), exif=ex, edge_sigma=es, focus_ratio=es / ideal_sigma(fn, px) if fn else float("nan"), mean=mean, pixel_um=px, noise=list(nz), center=[float(v) for v in c.center], radius=c.radius,
                  clipped=float((c.cfa >= c.white - 1).mean()), metrics=evaluate(g * s, m, nv, noise_gain()))
     except Exception as e:
         r["error"] = f"{type(e).__name__}: {e}"
@@ -174,7 +176,7 @@ def stack_frames(ex, used, aligns, cfg, cdir, stage="合成", progress=None, can
     n = len(used); robust = cfg.combine in ("sigma", "median")
     method = cfg.method if cfg.method != "auto" else ("linear" if robust or n < 40 else "cfa")
     if robust:
-        shape = (3, *(int(round(1344 * cfg.scale)),) * 2); path = str(cdir / "cube.f32")
+        shape = (3, *(int(round(n * cfg.scale)) for n in read_crop(used[0]["crop"]).cfa.shape)); path = str(cdir / "cube.f32")
         np.memmap(path, np.float32, "w+", shape=(n, *shape)).flush()
         try:
             _each(ex, _warp_to, [(i, n, r, a, cfg, path, shape) for i, (r, a) in enumerate(zip(used, aligns))], stage, progress, cancel)
@@ -195,21 +197,29 @@ def stack_frames(ex, used, aligns, cfg, cdir, stage="合成", progress=None, can
     return div(num.sum(0), den.sum(0)), div(num[0], den[0]), div(num[1], den[1]), method
 
 
+def pixel_of(rows):
+    """画素の間隔[um]。0.3.0 までのキャッシュには入っていない（α7 IV のみだった）。"""
+    return rows[0].get("pixel_um") or KNOWN["ILCE-7M4"]["pixel_um"]
+
+
 def _paths(src):
     p = []
     for s in ([src] if isinstance(src, (str, Path)) else src):
-        s = Path(s); p += sorted(q for q in s.iterdir() if q.suffix.lower() == ".arw") if s.is_dir() else [s]
-    if len({q.stem for q in p}) != len(p): raise ValueError("同じ名前の ARW が複数あります")
-    if not p: raise FileNotFoundError(f"ARW がありません: {src}")
+        s = Path(s); p += sorted(q for q in s.iterdir() if q.suffix.lower() in RAW_EXTS) if s.is_dir() else [s]
+    if len({q.stem for q in p}) != len(p): raise ValueError("同じ名前の RAW が複数あります")
+    if not p: raise FileNotFoundError(f"RAW (ARW / NEF) がありません: {src}")
     return p
 
 
 def score_all(src, cfg, cache, log=print, progress=None, cancel=None):
     cdir = Path(cache); cdir.mkdir(parents=True, exist_ok=True); paths = _paths(src)
+    cam = profile(paths, cfg, cdir)
     with ProcessPoolExecutor(cfg.workers, initializer=_init) as ex:
-        rows = _each(ex, _score, [(p, cdir, (cfg.noise_gain, cfg.noise_read, cfg.noise_iso)) for p in paths], "読み込みと評価", progress, cancel)
+        rows = _each(ex, _score, [(p, cdir, cam) for p in paths], "読み込みと評価", progress, cancel)
     for r in rows:
         if not r["ok"]: log(f"  読み込み失敗 {r['name']}: {r['error']}")
+    kinds = sorted({r["exif"].get("Model", "") for r in rows if r["ok"]})
+    if len(kinds) > 1: raise ValueError("違う機種の写真が混ざっています（" + "、".join(k or "不明" for k in kinds) + "）。機種ごとに分けてください")
     return rank(rows, cfg)
 
 
@@ -274,11 +284,11 @@ def finish(rgb, A, B, rc, rad, first, used, cfg, out):
     img, info = rgb, dict(white=white)
     if cfg.sharpen:
         fn = _fnumber(used[0]["exif"])
-        sig = cfg.psf_sigma or fin.estimate_sigma(lum, ctr, R, s, fn, cfg.pixel_um)
-        L, curve = fin.wiener(lum, la, lb, ctr, R, s, fn, sig, cfg.pixel_um, cfg.max_gain)
+        px = pixel_of(used); sig = cfg.psf_sigma or fin.estimate_sigma(lum, ctr, R, s, fn, px)
+        L, curve = fin.wiener(lum, la, lb, ctr, R, s, fn, sig, px, cfg.max_gain)
         chroma = np.stack([cv2.GaussianBlur(z, (0, 0), 1.2 * s) for z in rgb]); cl = np.einsum("i,ihw->hw", Y, chroma)
         img = np.where(cl > 15, chroma / np.maximum(cl, 15) * np.maximum(L, 0), rgb)
-        info.update(psf_sigma=sig, fnumber=fn, curve=curve)
+        info.update(psf_sigma=sig, fnumber=fn, pixel_um=px, curve=curve)
     rot = {3: 2, 5: 1, 6: 3}.get(flip, 0)
     o = lambda z: np.rot90(np.moveaxis(z, 0, -1) / white, rot).copy()
     meta = f"Syzyply v{VERSION} {len(used)} frames"
@@ -290,7 +300,7 @@ def finish(rgb, A, B, rc, rad, first, used, cfg, out):
         neutral = np.array([z[m].mean() for z in cam])
     # レタッチ用: シャープ化もコントラスト調整もしない
     fin.write_tiff(out / "retouch.tif", fin.to16(fin.srgb_encode(o(rgb * k[:, None, None]))), True, meta + " sRGB, unsharpened")
-    fin.write_dng(out / "stack.dng", np.rot90(np.moveaxis(cam, 0, -1), rot), white, xyz, neutral, used[0]["exif"].get("Model", ""), meta + " linear DNG, unsharpened")
+    fin.write_dng(out / "stack.dng", np.rot90(np.moveaxis(cam, 0, -1), rot), white, xyz, neutral, used[0]["exif"].get("Model", ""), meta + " linear DNG, unsharpened", used[0]["exif"].get("Make") or "SONY")
     if cfg.tone_gamma != 1:
         l0 = np.maximum(np.einsum("i,ihw->hw", Y, img), 1e-5); img = img * np.minimum(l0, 1) ** (cfg.tone_gamma - 1)
     f = fin.to16(fin.srgb_encode(np.rot90(np.moveaxis(img, 0, -1), rot).copy())); fin.write_tiff(out / "final.tif", f, True, meta); fin.write_png(out / "final.png", f)
