@@ -1,0 +1,72 @@
+import json, time
+from pathlib import Path
+import numpy as np, pytest
+pytest.importorskip("PySide6")
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMessageBox
+from syzyply.config import Config
+from syzyply.gui import app as A
+from syzyply.gui.widgets import METRICS
+
+RAW = Path(__file__).resolve().parents[1] / "data/set2"
+real = pytest.mark.skipif(not RAW.exists(), reason="実写 ARW がない環境")
+
+
+@pytest.fixture
+def win(monkeypatch):
+    q = A.make_app(); w = A.Main(); w.setAttribute(Qt.WA_DontShowOnScreen); w.show(); w.errs = []; w.error = w.errs.append
+    def pump(until, limit=120):
+        t = time.time()
+        while not until():
+            assert time.time() - t < limit, w.stage.text(); q.processEvents(); time.sleep(.005)
+    w.pump = pump; yield w
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Yes); w.close()
+
+
+def rows(n=20):
+    m = [k for k, _ in METRICS]
+    return [dict(name=f"F{i:02d}", ok=True, mean=700.0, clipped=0.0, focus_ratio=1.2, crop="none", metrics={k: (10.0 if i < 3 else 80.0 + i) for k in m}) for i in range(n)]
+
+
+def test_buttons_follow_state_and_bad_input_is_reported(win, tmp_path):
+    assert not win.b_score.isEnabled() and not win.b_run.isEnabled() and not win.stop.isEnabled()
+    win.add_src([tmp_path]); assert win.errs and not win.src
+
+
+def test_manual_choice_survives_slider_and_reset(win):
+    win._set_rows(rows()); used = lambda: {r["name"] for r in win.rows if r["used"]}
+    assert len(used()) == 17
+    win.toggle("F00", True); win.toggle("F19", False); assert "F00" in used() and "F19" not in used()
+    win.pct.setValue(20); assert "F00" in used() and "F19" not in used() and len(used()) == 4
+    win.toggle("F19", True); assert "F19" in used() and not win.exclude
+    win.reset_manual(); assert len(used()) == 3 and "F00" not in used()
+    win.by_cnt.setChecked(True); win.cnt.setValue(5); assert len(used()) == 5
+
+
+def test_settings_roundtrip(win, tmp_path):
+    win._set_rows(rows()); Config(top_count=7, combine="sigma", tone_gamma=1.2, local_align=False, exclude=["F19"]).save(tmp_path / "s.json"); win.apply_settings(tmp_path / "s.json")
+    c = win.config(); assert (c.top_count, c.combine, c.tone_gamma, c.local_align, c.exclude) == (7, "sigma", 1.2, False, ["F19"])
+    (tmp_path / "bad.json").write_text('{"x": 1}'); win.apply_settings(tmp_path / "bad.json"); assert len(win.errs) == 1
+    win.o_method.setCurrentIndex(win.o_method.findData("cfa")); win.start_run(); assert "線形デモザイク" in win.errs[-1] and win.job is None
+
+
+@real
+def test_cancel_resume_stack_and_export(win, tmp_path):
+    src = sorted(RAW.glob("*.ARW"))[:5]; win.add_src(src)
+    win.out.setText(str(RAW)); win.start_score(); assert "別に" in win.errs.pop()
+    win.out.setText(str(tmp_path / "出力 先")); win.start_score(); win.pump(lambda: win.job is None); assert len(win.rows) == 5 and not win.errs
+    win.start_run(); win.pump(lambda: "位置合わせ" in win.stage.text()); win.cancel(); win.pump(lambda: win.job is None)
+    assert "中断" in win.stage.text() and not win.results and win.b_run.isEnabled()
+    win.start_run(); win.pump(lambda: win.job is None); assert len(win.results) == 1 and not win.errs, win.errs
+    d = next(iter(win.results.values())); assert len(json.loads((d / "result.json").read_text(encoding="utf8"))["frames"]) == 5
+    win.export(d, tmp_path / "a.linear.tif"); assert (tmp_path / "a.linear.tif").read_bytes() == (d / "stack_linear.tif").read_bytes()
+    before = (d / "final.tif").read_bytes(); win.export(d, d / "final.tif"); assert win.errs.pop() and (d / "final.tif").read_bytes() == before
+    win.o_combine.setCurrentIndex(win.o_combine.findData("sigma")); win.start_run(); win.pump(lambda: "合成" in win.stage.text() and win.bar.maximum() > 0); win.cancel(); win.pump(lambda: win.job is None)
+    assert not win.errs and not list((tmp_path / "出力 先/cache").glob("cube*"))
+
+
+@real
+def test_close_while_running_stops_cleanly(win, monkeypatch, tmp_path):
+    win.add_src(sorted(RAW.glob("*.ARW"))[5:11]); win.out.setText(str(tmp_path / "o")); win.start_score(); win.pump(lambda: win.bar.value() >= 1)
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.No); win.close(); assert win.isVisible() and win.job
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Yes); win.close(); assert not win.isVisible() and win.job is None

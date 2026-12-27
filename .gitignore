@@ -1,0 +1,11 @@
+.venv/
+data/
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+
+# 再生成できる大きな検証物 (scripts/v6_stack.py, scripts/make_blind.py)
+reports/stacks/
+reports/blind_*

@@ -1,0 +1,226 @@
+{
+ "DSC03919.ARW": {
+  "sha256": "fdede800074b462cbffd38c485ad2e1c3f7231fa67f91de74c257a799818744f",
+  "bytes": 34013184
+ },
+ "DSC03920.ARW": {
+  "sha256": "fcb244499b39882b0f7d3c27c378932af1f9ff22a6e2f4c5617e30c6d45ebe31",
+  "bytes": 34009088
+ },
+ "DSC03921.ARW": {
+  "sha256": "8affe0fe3430af74cd34e30cebba6c4e8df4378c40f9ac32e49833a5c2bad2ac",
+  "bytes": 34009088
+ },
+ "DSC03922.ARW": {
+  "sha256": "0adfadf69fd61a7a8ce8405ee525009bd577aeabc82f5c8b1d81a13c0bd2e0ba",
+  "bytes": 34009088
+ },
+ "DSC03923.ARW": {
+  "sha256": "ce17ecd8fdd540c6c570f7342d727182bd4ed65509b0dcf02ab9ef0c552de911",
+  "bytes": 34009088
+ },
+ "DSC03924.ARW": {
+  "sha256": "f4bdbda62a6a346c09be6d5824f7c2b45d43235463daa01ef8d54aeecfd53a39",
+  "bytes": 34009088
+ },
+ "DSC03925.ARW": {
+  "sha256": "4baf389ea4b34444135e0b850addd780dbb99ff7729601891813fdeae1d4954f",
+  "bytes": 34009088
+ },
+ "DSC03926.ARW": {
+  "sha256": "253cecbad7f4b17f1e199a855cd248843082fb8b49a1d05d87cf67f18bf82bb4",
+  "bytes": 34009088
+ },
+ "DSC03927.ARW": {
+  "sha256": "c777553c52b959395957d87c232f35cb590fac1d128cd9d06b2d5c1282cc6631",
+  "bytes": 34004992
+ },
+ "DSC03928.ARW": {
+  "sha256": "059015a3f73d13b487040b1ba3b6e36defed758f9ca9a97e314cfd2a4056fcc9",
+  "bytes": 34004992
+ },
+ "DSC03929.ARW": {
+  "sha256": "3a0deee8a2e92bc35ad0daaff2e7bc7d4e40cab919e866148e9ad3db20665a8b",
+  "bytes": 34009088
+ },
+ "DSC03930.ARW": {
+  "sha256": "417bf594002f59978ddfb3e40ff782b75ca656452fbca83c58404613779781cc",
+  "bytes": 34009088
+ },
+ "DSC03931.ARW": {
+  "sha256": "9cb28d7b7ac09b530b5ab6b394376bce6a43c6be0d3fc906db89eecb718f4e0c",
+  "bytes": 34009088
+ },
+ "DSC03932.ARW": {
+  "sha256": "b5b802caef790e0059f6390d3de6a766a76afdd8378fd06750300e0b488b1cf2",
+  "bytes": 34013184
+ },
+ "DSC03933.ARW": {
+  "sha256": "fdebf5d0eec79a02c3e6b2538990f599fcb011f81443706f168df96555911d17",
+  "bytes": 34013184
+ },
+ "DSC03934.ARW": {
+  "sha256": "2b7f74b85432b3734bfb1b31f35368dacc94f7fcd60e9c0e087bd39cf46c10b5",
+  "bytes": 34009088
+ },
+ "DSC03935.ARW": {
+  "sha256": "36c781429d0f7e7d8ea374aa9b5c6b713572dff9e0ea8762f0182e6caa145888",
+  "bytes": 34009088
+ },
+ "DSC03936.ARW": {
+  "sha256": "d023b689ef2e6d391b0be25ddad410b86026fa5c16611d640d1cd8189b5842df",
+  "bytes": 34009088
+ },
+ "DSC03937.ARW": {
+  "sha256": "0af2d601f4466b62ef45b4383f217da5aae7a328dcfbba18dc1f42c567583a98",
+  "bytes": 34009088
+ },
+ "DSC03938.ARW": {
+  "sha256": "998bf47f24c13ad73f3f6a8a893267995007f6e899d3652bd9417588d129b677",
+  "bytes": 34009088
+ },
+ "DSC03939.ARW": {
+  "sha256": "2a0dda0a9f583410a46f8514a0903c5215a314f2496acbad16a593fef4dab7be",
+  "bytes": 34004992
+ },
+ "DSC03940.ARW": {
+  "sha256": "c82ed9aec00bdaef85e24dac41dc8438e901afad3c919e80cd6b1dad9ae02f9a",
+  "bytes": 34017280
+ },
+ "DSC03941.ARW": {
+  "sha256": "326cccd99193af2ec3cd72527354615aa853777a62e3bb8bacaf5cd04cb15655",
+  "bytes": 34013184
+ },
+ "DSC03942.ARW": {
+  "sha256": "11deda06f2b2baeba8e5d5039a3f0b140d4953be7fdc8fcab1fe392bb1e307d1",
+  "bytes": 34013184
+ },
+ "DSC03943.ARW": {
+  "sha256": "0dbb09f3907985ac0d57062d71ef8ee46a702cc16708b3e3f0f0349c325cefe5",
+  "bytes": 34009088
+ },
+ "DSC03944.ARW": {
+  "sha256": "44d41afb1786553f6ec5979acb12c81686a07f4a47b340ad1ec17d95acf71af7",
+  "bytes": 34009088
+ },
+ "DSC03945.ARW": {
+  "sha256": "0e4421470e248f12f558776c0c93bcda54b239d9b0f830ef7688bc616a6e3d46",
+  "bytes": 34009088
+ },
+ "DSC03946.ARW": {
+  "sha256": "7a0d4a3e9511e693ccc23e2dd25177bdc75cc06321a88230e38e7ab7e39c859d",
+  "bytes": 34009088
+ },
+ "DSC03947.ARW": {
+  "sha256": "5c3f5fbc3698538a143c3701244834041815378b8d17e925e4d0b1346f9aa7fa",
+  "bytes": 34009088
+ },
+ "DSC03948.ARW": {
+  "sha256": "81ed1598f79bc742f8aa9296f37de83394706342fd3a85f226e82ffc1f8b57bb",
+  "bytes": 34013184
+ },
+ "DSC03949.ARW": {
+  "sha256": "5ce5c169e3d18d3082eccbde16dfb413fc449faa1e286feb8c1fb6e6c74824dd",
+  "bytes": 34009088
+ },
+ "DSC03950.ARW": {
+  "sha256": "9f7c8c68d653f7e3295f052e81fc2404c2cf72c5a52772c9c7ae2c51ad830a4f",
+  "bytes": 34004992
+ },
+ "DSC03951.ARW": {
+  "sha256": "4b8f13e403c1fcae1dff916a6eaf697b7bcd7ff224eb5d125dbef3a45e546b91",
+  "bytes": 34009088
+ },
+ "DSC03952.ARW": {
+  "sha256": "41f8d0896085b630524d390c39ba8d02f775a9f41d77d69643cfa27ab407931e",
+  "bytes": 34013184
+ },
+ "DSC03953.ARW": {
+  "sha256": "a77a2df920f474955a46bddf99680fb700bd70226732ed0be47c33dafb3eeca2",
+  "bytes": 34009088
+ },
+ "DSC03954.ARW": {
+  "sha256": "cff24855adfe861d527dd59268be5960560c71bd7baa9cbd35796f9fdedbd8fb",
+  "bytes": 34013184
+ },
+ "DSC03955.ARW": {
+  "sha256": "44ae2836e600f5615e296c12c74fd2f3a52c671f7959436aa40c831b712978b3",
+  "bytes": 34009088
+ },
+ "DSC03956.ARW": {
+  "sha256": "3e627097bdab27cbbb4e6cd5a1df5b22b8ebcb01b4f8c9e3df3e8a8d56aca2c4",
+  "bytes": 34009088
+ },
+ "DSC03957.ARW": {
+  "sha256": "2a6dfc757129f87dfbcff347dbefdbf20966a37bcd9086dd92bf0d213437b778",
+  "bytes": 34009088
+ },
+ "DSC03958.ARW": {
+  "sha256": "27c0d5301ec4dbaaed3722c8e80f5f0fd209a1fc95fe45896dbb75184b2429c9",
+  "bytes": 34009088
+ },
+ "DSC03959.ARW": {
+  "sha256": "7f8a67ae061c67cbc8bf25b64f5fec02fdc25acb18dbce5b479d186e670043c7",
+  "bytes": 34013184
+ },
+ "DSC03960.ARW": {
+  "sha256": "2ae9f2265b2b80d2ec23de950fabe4562d84e6256c400f405a0f108cb5dd53c6",
+  "bytes": 34013184
+ },
+ "DSC03961.ARW": {
+  "sha256": "55e1ef3538fe623578a6eb76888f88494ad2c2aff9d7eadf46de054d8a188d1a",
+  "bytes": 34009088
+ },
+ "DSC03962.ARW": {
+  "sha256": "a9966e86ed211c5035c7d1db1ff2acf3420f43c25c8491e015ea0c569b3cf6d7",
+  "bytes": 34009088
+ },
+ "DSC03963.ARW": {
+  "sha256": "e551bec08f338626395e0ae707180546fb40eaa7331f7e1d54cbc09c0459f310",
+  "bytes": 34009088
+ },
+ "DSC03964.ARW": {
+  "sha256": "9f4e03cb30a3a94ce1128cdaa4d8c318af1e05285793a591674d30a26ebd283a",
+  "bytes": 34009088
+ },
+ "DSC03965.ARW": {
+  "sha256": "a71727530ce45aabbd9f26245904f84dc2d9cdd04bc062fa6f5dbfea61a5ac0e",
+  "bytes": 34009088
+ },
+ "DSC03966.ARW": {
+  "sha256": "ef039e411929238b43ab27e80edf2bffd80a59bd6869a3d45044de21ca81cef7",
+  "bytes": 34009088
+ },
+ "DSC03967.ARW": {
+  "sha256": "21cb20dcdded2193d115fd01ec3f96f05fb3f4d3f1eabae24a254b946ca67140",
+  "bytes": 34009088
+ },
+ "DSC03968.ARW": {
+  "sha256": "bb375287f210ede5e16d854edbcf67bf8da0a5e9f972d4da4810f0df3b83e9bc",
+  "bytes": 34004992
+ },
+ "DSC03969.ARW": {
+  "sha256": "ca530f87b55cca24453526bab19e26ed0dbf216be00fff4abe9bcd9eac70775f",
+  "bytes": 34009088
+ },
+ "DSC03970.ARW": {
+  "sha256": "ddd605dbdfca7bc92d65bbf4d7a2d661eb1b3273bc8126e741200af21160e6e3",
+  "bytes": 34009088
+ },
+ "DSC04098.ARW": {
+  "sha256": "2dca5292d1ff21acbc95e58b4bbdd6bdecb4bf90ec693c2aad45699551eeadfa",
+  "bytes": 34009088
+ },
+ "DSC04099.ARW": {
+  "sha256": "605193f38fede783706266878f8bb9a078de2a61c3616d231880ab3f27fa820c",
+  "bytes": 34004992
+ },
+ "DSC04100.ARW": {
+  "sha256": "66578a58d55c5eae281aa07064977a59b95d22709d6da5ae56781b0c42426d26",
+  "bytes": 34013184
+ },
+ "DSC04101.ARW": {
+  "sha256": "3e4530a0db2e79deccf0f53a9c534627ba6c441907c99538ec0bca3406964482",
+  "bytes": 34013184
+ }
+}

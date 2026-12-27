@@ -1,0 +1,42 @@
+import argparse, sys
+from pathlib import Path
+from .config import Config
+from .pipeline import run, score_all, write_ranking
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if not argv or argv[0] == "gui":
+        from .gui import launch
+        return launch(argv[1:])
+    p = argparse.ArgumentParser(prog="syzyply", epilog="引数なし、または gui で画面を開く", description="月面 ARW の選別・位置合わせ・スタック")
+    p.add_argument("command", choices=["rank", "run"], help="rank: 評価のみ / run: 画像の生成まで")
+    p.add_argument("input", nargs="+", help="ARW の入ったフォルダ（複数可）"); p.add_argument("-o", "--output", required=True)
+    p.add_argument("--config", help="以前の settings.json"); p.add_argument("--cache")
+    p.add_argument("--top", type=float, help="採用率 %%"); p.add_argument("--count", type=int, help="採用枚数")
+    p.add_argument("--include", nargs="*", metavar="DSCxxxxx"); p.add_argument("--exclude", nargs="*", metavar="DSCxxxxx")
+    p.add_argument("--combine", choices=["mean", "weighted", "sigma", "median"]); p.add_argument("--method", choices=["auto", "cfa", "linear"])
+    p.add_argument("--scale", type=float); p.add_argument("--psf-sigma", type=float); p.add_argument("--no-sharpen", action="store_true"); p.add_argument("--no-local", action="store_true")
+    p.add_argument("--wb", choices=["moon", "daylight"]); p.add_argument("--tone", type=float, help="コントラスト (1=無調整)")
+    p.add_argument("--workers", type=int)
+    a = p.parse_args(argv)
+    try:
+        cfg = Config.load(a.config) if a.config else Config()
+        for k, v in dict(top_percent=a.top, top_count=a.count, include=a.include, exclude=a.exclude, combine=a.combine, method=a.method, scale=a.scale, psf_sigma=a.psf_sigma, workers=a.workers, white_balance=a.wb, tone_gamma=a.tone).items():
+            if v is not None: setattr(cfg, k, v)
+        if a.top is not None and a.count is None: cfg.top_count = 0
+        if a.no_sharpen: cfg.sharpen = False
+        if a.no_local: cfg.local_align = False
+        cfg.validate()
+        if a.command == "run":
+            run(a.input, a.output, cfg, a.cache)
+        else:
+            out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
+            rows = score_all(a.input, cfg, a.cache or out / "cache"); write_ranking(rows, out / "ranking.csv")
+            print(f"{len(rows)}枚を評価 / 除外候補 {sum(bool(r['reject']) for r in rows)}枚 -> {out/'ranking.csv'}")
+    except (ValueError, FileNotFoundError, RuntimeError) as e:
+        print(f"エラー: {e}", file=sys.stderr); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

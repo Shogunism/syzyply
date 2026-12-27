@@ -1,0 +1,3902 @@
+[
+ {
+  "name": "DSC03971",
+  "ok": true,
+  "origin": [
+   3000,
+   1992
+  ],
+  "center": [
+   673.0513251574457,
+   672.5753581297377
+  ],
+  "radius": 568.5953426747723,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1488.0,
+  "sky": 2.360555648803711,
+  "levels": 743,
+  "sec": 0.9829092025756836,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:09",
+   "SubSecTimeOriginal": "119",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03972",
+  "ok": true,
+  "origin": [
+   3004,
+   1994
+  ],
+  "center": [
+   671.7859233870258,
+   672.6066044226641
+  ],
+  "radius": 568.3910385430424,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1492.0,
+  "sky": 2.2088890075683594,
+  "levels": 742,
+  "sec": 0.9217720031738281,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:10",
+   "SubSecTimeOriginal": "157",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03973",
+  "ok": true,
+  "origin": [
+   3006,
+   1996
+  ],
+  "center": [
+   672.8744210379168,
+   672.7148743213174
+  ],
+  "radius": 568.8033609350803,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1512.0,
+  "sky": 2.3811111450195312,
+  "levels": 741,
+  "sec": 0.93528151512146,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:11",
+   "SubSecTimeOriginal": "187",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03974",
+  "ok": true,
+  "origin": [
+   3010,
+   1998
+  ],
+  "center": [
+   672.4296693253136,
+   672.8968596026857
+  ],
+  "radius": 568.4760568427894,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1508.0,
+  "sky": 2.480555534362793,
+  "levels": 739,
+  "sec": 0.8961794376373291,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:12",
+   "SubSecTimeOriginal": "194",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03975",
+  "ok": true,
+  "origin": [
+   3014,
+   2000
+  ],
+  "center": [
+   673.1468161690673,
+   672.7280681660254
+  ],
+  "radius": 568.7016153443597,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 694.0,
+  "g_max": 1560.0,
+  "sky": 2.1111111640930176,
+  "levels": 749,
+  "sec": 0.8650937080383301,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:13",
+   "SubSecTimeOriginal": "173",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03976",
+  "ok": true,
+  "origin": [
+   3022,
+   2002
+  ],
+  "center": [
+   671.9145174254259,
+   672.3162540175599
+  ],
+  "radius": 568.6656842037565,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 694.0,
+  "g_max": 1524.0,
+  "sky": 2.1894445419311523,
+  "levels": 741,
+  "sec": 0.8114526271820068,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:14",
+   "SubSecTimeOriginal": "178",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03977",
+  "ok": true,
+  "origin": [
+   3028,
+   2004
+  ],
+  "center": [
+   673.331253389722,
+   673.3346585267645
+  ],
+  "radius": 568.862851657046,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 694.0,
+  "g_max": 1552.0,
+  "sky": 2.324444532394409,
+  "levels": 746,
+  "sec": 0.7329080104827881,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:15",
+   "SubSecTimeOriginal": "220",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03978",
+  "ok": true,
+  "origin": [
+   3036,
+   2008
+  ],
+  "center": [
+   673.3831253499147,
+   672.7184105000247
+  ],
+  "radius": 568.7003787744487,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 690.0,
+  "g_max": 1478.0,
+  "sky": 2.4288887977600098,
+  "levels": 739,
+  "sec": 0.7579872608184814,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:16",
+   "SubSecTimeOriginal": "198",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03979",
+  "ok": true,
+  "origin": [
+   3048,
+   2010
+  ],
+  "center": [
+   672.3794989385115,
+   673.2156249675186
+  ],
+  "radius": 568.7338291237802,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 690.0,
+  "g_max": 1548.0,
+  "sky": 2.394444465637207,
+  "levels": 749,
+  "sec": 0.7629866600036621,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:17",
+   "SubSecTimeOriginal": "214",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03980",
+  "ok": true,
+  "origin": [
+   3060,
+   2014
+  ],
+  "center": [
+   671.6919710729617,
+   673.3596100227483
+  ],
+  "radius": 569.00160548034,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 688.0,
+  "g_max": 1508.0,
+  "sky": 2.7477777004241943,
+  "levels": 738,
+  "sec": 0.7960901260375977,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:18",
+   "SubSecTimeOriginal": "160",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03981",
+  "ok": true,
+  "origin": [
+   3074,
+   2018
+  ],
+  "center": [
+   671.5518714015648,
+   673.3108901406663
+  ],
+  "radius": 568.9820052938594,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 686.0,
+  "g_max": 1520.0,
+  "sky": 2.761666774749756,
+  "levels": 732,
+  "sec": 0.7880668640136719,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:19",
+   "SubSecTimeOriginal": "156",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03982",
+  "ok": true,
+  "origin": [
+   3088,
+   2024
+  ],
+  "center": [
+   673.3384544801861,
+   671.8645415838046
+  ],
+  "radius": 568.9953491447075,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 684.0,
+  "g_max": 1520.0,
+  "sky": 2.5350000858306885,
+  "levels": 738,
+  "sec": 0.7705249786376953,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:20",
+   "SubSecTimeOriginal": "158",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03983",
+  "ok": true,
+  "origin": [
+   3106,
+   2028
+  ],
+  "center": [
+   672.3263844013891,
+   672.3969680297487
+  ],
+  "radius": 568.8994320177168,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 684.0,
+  "g_max": 1536.0,
+  "sky": 2.6844444274902344,
+  "levels": 737,
+  "sec": 0.6864991188049316,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:21",
+   "SubSecTimeOriginal": "161",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03984",
+  "ok": true,
+  "origin": [
+   3126,
+   2034
+  ],
+  "center": [
+   672.1185787390859,
+   671.690000106375
+  ],
+  "radius": 568.8519666634606,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 682.0,
+  "g_max": 1508.0,
+  "sky": 3.008333444595337,
+  "levels": 734,
+  "sec": 0.7822377681732178,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:22",
+   "SubSecTimeOriginal": "230",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03985",
+  "ok": true,
+  "origin": [
+   3146,
+   2038
+  ],
+  "center": [
+   673.2048375583422,
+   673.0910455165413
+  ],
+  "radius": 569.2819152823819,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 680.0,
+  "g_max": 1528.0,
+  "sky": 2.7427778244018555,
+  "levels": 729,
+  "sec": 1.136085033416748,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:23",
+   "SubSecTimeOriginal": "251",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03986",
+  "ok": true,
+  "origin": [
+   3168,
+   2044
+  ],
+  "center": [
+   672.9429712267238,
+   672.289147146666
+  ],
+  "radius": 569.4762748591126,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 680.0,
+  "g_max": 1464.0,
+  "sky": 2.949444532394409,
+  "levels": 732,
+  "sec": 1.1907405853271484,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:24",
+   "SubSecTimeOriginal": "282",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03987",
+  "ok": true,
+  "origin": [
+   3192,
+   2048
+  ],
+  "center": [
+   671.5756961805914,
+   673.4652021462375
+  ],
+  "radius": 569.6105285805459,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 678.0,
+  "g_max": 1508.0,
+  "sky": 3.035555601119995,
+  "levels": 731,
+  "sec": 1.2499048709869385,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:25",
+   "SubSecTimeOriginal": "295",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03988",
+  "ok": true,
+  "origin": [
+   3214,
+   2054
+  ],
+  "center": [
+   672.2312676176944,
+   673.3648135088233
+  ],
+  "radius": 569.749158187657,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 676.0,
+  "g_max": 1504.0,
+  "sky": 2.735555648803711,
+  "levels": 727,
+  "sec": 1.2383840084075928,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:26",
+   "SubSecTimeOriginal": "296",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03989",
+  "ok": true,
+  "origin": [
+   3236,
+   2060
+  ],
+  "center": [
+   672.2520686736425,
+   672.4871348130064
+  ],
+  "radius": 569.8276932486684,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 676.0,
+  "g_max": 1488.0,
+  "sky": 2.755000114440918,
+  "levels": 715,
+  "sec": 1.1379146575927734,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:27",
+   "SubSecTimeOriginal": "293",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03990",
+  "ok": true,
+  "origin": [
+   3258,
+   2066
+  ],
+  "center": [
+   672.7740738979587,
+   672.0603402511924
+  ],
+  "radius": 570.0715053469239,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 674.0,
+  "g_max": 1508.0,
+  "sky": 3.123333215713501,
+  "levels": 722,
+  "sec": 1.0321474075317383,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:28",
+   "SubSecTimeOriginal": "310",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03991",
+  "ok": true,
+  "origin": [
+   3282,
+   2072
+  ],
+  "center": [
+   671.6142105167119,
+   672.5492770436026
+  ],
+  "radius": 570.0276953550913,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 672.0,
+  "g_max": 1488.0,
+  "sky": 3.0433332920074463,
+  "levels": 725,
+  "sec": 0.9053342342376709,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:29",
+   "SubSecTimeOriginal": "339",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03992",
+  "ok": true,
+  "origin": [
+   3306,
+   2080
+  ],
+  "center": [
+   672.3403930025015,
+   671.9933233104775
+  ],
+  "radius": 569.8595632915059,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 668.0,
+  "g_max": 1496.0,
+  "sky": 3.43666672706604,
+  "levels": 726,
+  "sec": 0.8823010921478271,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:30",
+   "SubSecTimeOriginal": "329",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03993",
+  "ok": true,
+  "origin": [
+   3328,
+   2086
+  ],
+  "center": [
+   673.0143138901808,
+   671.7888027760273
+  ],
+  "radius": 569.984229498364,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 666.0,
+  "g_max": 1440.0,
+  "sky": 3.2716667652130127,
+  "levels": 712,
+  "sec": 0.8341598510742188,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:11:31",
+   "SubSecTimeOriginal": "318",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03994",
+  "ok": true,
+  "origin": [
+   1074,
+   2274
+  ],
+  "center": [
+   671.7859011098615,
+   672.8240873030659
+  ],
+  "radius": 563.4761952049998,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1688.0,
+  "sky": 2.021111011505127,
+  "levels": 782,
+  "sec": 1.0150511264801025,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:34",
+   "SubSecTimeOriginal": "806",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03995",
+  "ok": true,
+  "origin": [
+   1066,
+   2274
+  ],
+  "center": [
+   672.5706601880288,
+   672.0598194170216
+  ],
+  "radius": 563.8550104642854,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1736.0,
+  "sky": 1.8255555629730225,
+  "levels": 788,
+  "sec": 1.860816240310669,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:35",
+   "SubSecTimeOriginal": "811",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03996",
+  "ok": true,
+  "origin": [
+   1058,
+   2272
+  ],
+  "center": [
+   673.1927326778459,
+   673.1342550395289
+  ],
+  "radius": 564.2871829969822,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1724.0,
+  "sky": 1.934999942779541,
+  "levels": 786,
+  "sec": 1.813211441040039,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:36",
+   "SubSecTimeOriginal": "884",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03997",
+  "ok": true,
+  "origin": [
+   1052,
+   2270
+  ],
+  "center": [
+   672.4805960349568,
+   673.3236714295845
+  ],
+  "radius": 564.2346960754002,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1732.0,
+  "sky": 1.9411110877990723,
+  "levels": 794,
+  "sec": 1.5340187549591064,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:37",
+   "SubSecTimeOriginal": "917",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03998",
+  "ok": true,
+  "origin": [
+   1046,
+   2270
+  ],
+  "center": [
+   672.0846490408712,
+   673.1965145441013
+  ],
+  "radius": 564.0567644786491,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 716.0,
+  "g_max": 1864.0,
+  "sky": 1.9688888788223267,
+  "levels": 797,
+  "sec": 1.7529575824737549,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:38",
+   "SubSecTimeOriginal": "908",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC03999",
+  "ok": true,
+  "origin": [
+   1038,
+   2270
+  ],
+  "center": [
+   673.1596291810133,
+   672.3924183427434
+  ],
+  "radius": 564.4002610058266,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 716.0,
+  "g_max": 1696.0,
+  "sky": 2.276111125946045,
+  "levels": 797,
+  "sec": 1.560041904449463,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:39",
+   "SubSecTimeOriginal": "895",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04000",
+  "ok": true,
+  "origin": [
+   1032,
+   2268
+  ],
+  "center": [
+   671.9741216153532,
+   673.3817037213689
+  ],
+  "radius": 564.3476941966178,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1776.0,
+  "sky": 2.0738887786865234,
+  "levels": 799,
+  "sec": 1.2784154415130615,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:40",
+   "SubSecTimeOriginal": "937",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04001",
+  "ok": true,
+  "origin": [
+   1024,
+   2268
+  ],
+  "center": [
+   673.4979283576436,
+   673.0491988076878
+  ],
+  "radius": 563.8956215623123,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1712.0,
+  "sky": 2.2733333110809326,
+  "levels": 789,
+  "sec": 1.7198193073272705,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:41",
+   "SubSecTimeOriginal": "863",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04002",
+  "ok": true,
+  "origin": [
+   1018,
+   2268
+  ],
+  "center": [
+   673.0521170689681,
+   672.3869937373429
+  ],
+  "radius": 564.1330557288549,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1724.0,
+  "sky": 2.343888998031616,
+  "levels": 784,
+  "sec": 1.7112929821014404,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:42",
+   "SubSecTimeOriginal": "928",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04003",
+  "ok": true,
+  "origin": [
+   1012,
+   2266
+  ],
+  "center": [
+   671.9362281991487,
+   673.4496818634607
+  ],
+  "radius": 563.8894922491296,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 702.0,
+  "g_max": 1700.0,
+  "sky": 2.3388888835906982,
+  "levels": 783,
+  "sec": 1.7173397541046143,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:43",
+   "SubSecTimeOriginal": "958",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04004",
+  "ok": true,
+  "origin": [
+   1006,
+   2268
+  ],
+  "center": [
+   671.5741682933383,
+   671.8838157932823
+  ],
+  "radius": 564.1813873033759,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 700.0,
+  "g_max": 1716.0,
+  "sky": 2.660555601119995,
+  "levels": 787,
+  "sec": 1.6937832832336426,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:44",
+   "SubSecTimeOriginal": "875",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04005",
+  "ok": true,
+  "origin": [
+   998,
+   2266
+  ],
+  "center": [
+   672.7028764416091,
+   672.7106951816968
+  ],
+  "radius": 564.2794666185091,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1704.0,
+  "sky": 2.698333263397217,
+  "levels": 777,
+  "sec": 1.5945522785186768,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:45",
+   "SubSecTimeOriginal": "947",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04006",
+  "ok": true,
+  "origin": [
+   990,
+   2266
+  ],
+  "center": [
+   673.433859116433,
+   671.9282380850264
+  ],
+  "radius": 564.5160199226544,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 690.0,
+  "g_max": 1652.0,
+  "sky": 2.717777729034424,
+  "levels": 779,
+  "sec": 1.4302103519439697,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:46",
+   "SubSecTimeOriginal": "984",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04007",
+  "ok": true,
+  "origin": [
+   984,
+   2264
+  ],
+  "center": [
+   671.7429271323342,
+   672.814673738013
+  ],
+  "radius": 564.2263802273162,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 686.0,
+  "g_max": 1688.0,
+  "sky": 2.8272221088409424,
+  "levels": 776,
+  "sec": 0.9718194007873535,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:47",
+   "SubSecTimeOriginal": "978",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04008",
+  "ok": true,
+  "origin": [
+   978,
+   2264
+  ],
+  "center": [
+   671.7977031547057,
+   671.9234269433346
+  ],
+  "radius": 564.395797862166,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 684.0,
+  "g_max": 1648.0,
+  "sky": 2.9555554389953613,
+  "levels": 768,
+  "sec": 0.9703137874603271,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:48",
+   "SubSecTimeOriginal": "965",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04009",
+  "ok": true,
+  "origin": [
+   970,
+   2264
+  ],
+  "center": [
+   672.2893700372135,
+   671.7568507604328
+  ],
+  "radius": 564.3308658740973,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 680.0,
+  "g_max": 1696.0,
+  "sky": 2.9955556392669678,
+  "levels": 763,
+  "sec": 0.957770586013794,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:49",
+   "SubSecTimeOriginal": "997",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04010",
+  "ok": true,
+  "origin": [
+   962,
+   2262
+  ],
+  "center": [
+   673.3503794799321,
+   672.6935747039824
+  ],
+  "radius": 563.9048994752944,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 678.0,
+  "g_max": 1660.0,
+  "sky": 2.9711110591888428,
+  "levels": 764,
+  "sec": 0.9603011608123779,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:51",
+   "SubSecTimeOriginal": "027",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04011",
+  "ok": true,
+  "origin": [
+   956,
+   2262
+  ],
+  "center": [
+   672.5715379707738,
+   672.2041764414644
+  ],
+  "radius": 564.1084215166934,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 676.0,
+  "g_max": 1736.0,
+  "sky": 2.6355555057525635,
+  "levels": 758,
+  "sec": 0.9517638683319092,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:52",
+   "SubSecTimeOriginal": "015",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04012",
+  "ok": true,
+  "origin": [
+   948,
+   2262
+  ],
+  "center": [
+   673.2135506200891,
+   672.4944937747264
+  ],
+  "radius": 564.3556301349364,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 682.0,
+  "g_max": 1656.0,
+  "sky": 2.819999933242798,
+  "levels": 759,
+  "sec": 0.9522802829742432,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:53",
+   "SubSecTimeOriginal": "019",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04013",
+  "ok": true,
+  "origin": [
+   942,
+   2262
+  ],
+  "center": [
+   672.2390427845608,
+   671.6836080747839
+  ],
+  "radius": 564.0440176678463,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 688.0,
+  "g_max": 1664.0,
+  "sky": 2.63611102104187,
+  "levels": 765,
+  "sec": 0.9103701114654541,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:54",
+   "SubSecTimeOriginal": "059",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04014",
+  "ok": true,
+  "origin": [
+   934,
+   2260
+  ],
+  "center": [
+   673.2585029260458,
+   673.2729873802673
+  ],
+  "radius": 564.6002542147517,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 692.0,
+  "g_max": 1804.0,
+  "sky": 2.5538887977600098,
+  "levels": 777,
+  "sec": 0.8928205966949463,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:55",
+   "SubSecTimeOriginal": "033",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04015",
+  "ok": true,
+  "origin": [
+   928,
+   2260
+  ],
+  "center": [
+   672.5518129360653,
+   672.5311513482884
+  ],
+  "radius": 564.351824254956,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 696.0,
+  "g_max": 1652.0,
+  "sky": 2.467777729034424,
+  "levels": 783,
+  "sec": 0.8512074947357178,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:56",
+   "SubSecTimeOriginal": "063",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04016",
+  "ok": true,
+  "origin": [
+   922,
+   2260
+  ],
+  "center": [
+   671.7105924192651,
+   672.198857576796
+  ],
+  "radius": 564.3979832944658,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 698.0,
+  "g_max": 1700.0,
+  "sky": 2.4744443893432617,
+  "levels": 785,
+  "sec": 0.8431856632232666,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:57",
+   "SubSecTimeOriginal": "004",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04017",
+  "ok": true,
+  "origin": [
+   914,
+   2258
+  ],
+  "center": [
+   672.1384071907598,
+   673.4730873275071
+  ],
+  "radius": 564.4431546369901,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 698.0,
+  "g_max": 1728.0,
+  "sky": 2.4744443893432617,
+  "levels": 787,
+  "sec": 0.8141028881072998,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:58",
+   "SubSecTimeOriginal": "054",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04018",
+  "ok": true,
+  "origin": [
+   906,
+   2258
+  ],
+  "center": [
+   672.8475648975805,
+   672.6721776390159
+  ],
+  "radius": 564.6083550289502,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 700.0,
+  "g_max": 1716.0,
+  "sky": 2.4355554580688477,
+  "levels": 783,
+  "sec": 0.9028146266937256,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:12:59",
+   "SubSecTimeOriginal": "080",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04019",
+  "ok": true,
+  "origin": [
+   900,
+   2256
+  ],
+  "center": [
+   672.0293850035973,
+   673.2521507209558
+  ],
+  "radius": 564.4828553456206,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 700.0,
+  "g_max": 1684.0,
+  "sky": 2.3366665840148926,
+  "levels": 783,
+  "sec": 1.182204246520996,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:00",
+   "SubSecTimeOriginal": "076",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04020",
+  "ok": true,
+  "origin": [
+   892,
+   2258
+  ],
+  "center": [
+   672.9349272139107,
+   671.9621093864566
+  ],
+  "radius": 564.1712573820412,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1708.0,
+  "sky": 2.2166666984558105,
+  "levels": 784,
+  "sec": 1.1877222061157227,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:01",
+   "SubSecTimeOriginal": "024",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04021",
+  "ok": true,
+  "origin": [
+   886,
+   2256
+  ],
+  "center": [
+   672.3237600864989,
+   671.9903712212476
+  ],
+  "radius": 564.6374851133439,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1784.0,
+  "sky": 2.021111011505127,
+  "levels": 793,
+  "sec": 1.1872386932373047,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:02",
+   "SubSecTimeOriginal": "026",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04022",
+  "ok": true,
+  "origin": [
+   878,
+   2256
+  ],
+  "center": [
+   672.8469405536775,
+   671.5036787102827
+  ],
+  "radius": 564.75525336749,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1676.0,
+  "sky": 2.0166666507720947,
+  "levels": 788,
+  "sec": 1.1812164783477783,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:03",
+   "SubSecTimeOriginal": "029",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04023",
+  "ok": true,
+  "origin": [
+   872,
+   2254
+  ],
+  "center": [
+   671.6108268428902,
+   672.9735215169021
+  ],
+  "radius": 564.7437932330663,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1732.0,
+  "sky": 1.8705555200576782,
+  "levels": 793,
+  "sec": 1.1596705913543701,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:04",
+   "SubSecTimeOriginal": "036",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04024",
+  "ok": true,
+  "origin": [
+   864,
+   2252
+  ],
+  "center": [
+   672.8934094195238,
+   673.475328252895
+  ],
+  "radius": 564.2183080041717,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1724.0,
+  "sky": 1.9161111116409302,
+  "levels": 788,
+  "sec": 1.1606667041778564,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:05",
+   "SubSecTimeOriginal": "122",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04025",
+  "ok": true,
+  "origin": [
+   856,
+   2252
+  ],
+  "center": [
+   673.3459418606355,
+   672.696514421722
+  ],
+  "radius": 563.9970214580491,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1824.0,
+  "sky": 2.1077778339385986,
+  "levels": 793,
+  "sec": 1.146644115447998,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:06",
+   "SubSecTimeOriginal": "147",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04026",
+  "ok": true,
+  "origin": [
+   850,
+   2252
+  ],
+  "center": [
+   672.7468169109388,
+   673.2063153207555
+  ],
+  "radius": 564.7631800243822,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1688.0,
+  "sky": 1.9061111211776733,
+  "levels": 788,
+  "sec": 1.1501359939575195,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:07",
+   "SubSecTimeOriginal": "134",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04027",
+  "ok": true,
+  "origin": [
+   844,
+   2252
+  ],
+  "center": [
+   671.9012903009414,
+   671.5847543415894
+  ],
+  "radius": 564.2410539651204,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1728.0,
+  "sky": 1.9133332967758179,
+  "levels": 785,
+  "sec": 1.1391193866729736,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:08",
+   "SubSecTimeOriginal": "164",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04028",
+  "ok": true,
+  "origin": [
+   836,
+   2252
+  ],
+  "center": [
+   671.9970564110229,
+   671.8992583100649
+  ],
+  "radius": 564.6917946000787,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1720.0,
+  "sky": 2.1533334255218506,
+  "levels": 796,
+  "sec": 1.1486413478851318,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:09",
+   "SubSecTimeOriginal": "187",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04029",
+  "ok": true,
+  "origin": [
+   830,
+   2250
+  ],
+  "center": [
+   671.6849465553876,
+   673.0104227323727
+  ],
+  "radius": 564.8838332479781,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1732.0,
+  "sky": 2.2005555629730225,
+  "levels": 795,
+  "sec": 1.1240763664245605,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:10",
+   "SubSecTimeOriginal": "170",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04030",
+  "ok": true,
+  "origin": [
+   822,
+   2250
+  ],
+  "center": [
+   672.038877066685,
+   672.6303940570169
+  ],
+  "radius": 564.7333625652876,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1744.0,
+  "sky": 2.4100000858306885,
+  "levels": 794,
+  "sec": 1.1356079578399658,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:11",
+   "SubSecTimeOriginal": "201",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04031",
+  "ok": true,
+  "origin": [
+   814,
+   2250
+  ],
+  "center": [
+   673.3423871564869,
+   671.7933897968496
+  ],
+  "radius": 564.5777779278814,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1696.0,
+  "sky": 2.3738889694213867,
+  "levels": 787,
+  "sec": 0.9979238510131836,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:12",
+   "SubSecTimeOriginal": "223",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04032",
+  "ok": true,
+  "origin": [
+   808,
+   2248
+  ],
+  "center": [
+   672.4191686123256,
+   673.0932051531722
+  ],
+  "radius": 565.0787580722833,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1700.0,
+  "sky": 2.160555601119995,
+  "levels": 789,
+  "sec": 0.9989418983459473,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:13",
+   "SubSecTimeOriginal": "207",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04033",
+  "ok": true,
+  "origin": [
+   800,
+   2248
+  ],
+  "center": [
+   673.2182201714036,
+   672.4365881741855
+  ],
+  "radius": 564.7783161642617,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1732.0,
+  "sky": 2.2899999618530273,
+  "levels": 784,
+  "sec": 0.996424674987793,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:14",
+   "SubSecTimeOriginal": "241",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04034",
+  "ok": true,
+  "origin": [
+   794,
+   2248
+  ],
+  "center": [
+   672.195142738871,
+   671.5595403131329
+  ],
+  "radius": 564.5428709915324,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1752.0,
+  "sky": 2.2266666889190674,
+  "levels": 794,
+  "sec": 0.9773807525634766,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:15",
+   "SubSecTimeOriginal": "209",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04035",
+  "ok": true,
+  "origin": [
+   786,
+   2246
+  ],
+  "center": [
+   672.915597753316,
+   673.1003112397516
+  ],
+  "radius": 564.9997156247515,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1740.0,
+  "sky": 2.2088890075683594,
+  "levels": 786,
+  "sec": 0.96632981300354,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:16",
+   "SubSecTimeOriginal": "254",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04036",
+  "ok": true,
+  "origin": [
+   780,
+   2246
+  ],
+  "center": [
+   671.7055280340505,
+   672.5568529912216
+  ],
+  "radius": 564.8011758229296,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1688.0,
+  "sky": 2.19777774810791,
+  "levels": 782,
+  "sec": 0.9447922706604004,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:17",
+   "SubSecTimeOriginal": "234",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04037",
+  "ok": true,
+  "origin": [
+   774,
+   2244
+  ],
+  "center": [
+   671.9732877505426,
+   673.1929664986578
+  ],
+  "radius": 564.9700353916569,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1704.0,
+  "sky": 2.555555582046509,
+  "levels": 787,
+  "sec": 3.1038997173309326,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:18",
+   "SubSecTimeOriginal": "175",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04038",
+  "ok": true,
+  "origin": [
+   766,
+   2244
+  ],
+  "center": [
+   672.1682457326806,
+   672.3646898400998
+  ],
+  "radius": 564.8855895213721,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1724.0,
+  "sky": 2.4161109924316406,
+  "levels": 786,
+  "sec": 3.099900960922241,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:19",
+   "SubSecTimeOriginal": "199",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04039",
+  "ok": true,
+  "origin": [
+   758,
+   2244
+  ],
+  "center": [
+   673.060505517389,
+   672.564588760596
+  ],
+  "radius": 565.578824111201,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1720.0,
+  "sky": 2.3255555629730225,
+  "levels": 784,
+  "sec": 3.1294941902160645,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:20",
+   "SubSecTimeOriginal": "260",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04040",
+  "ok": true,
+  "origin": [
+   750,
+   2244
+  ],
+  "center": [
+   672.5913853556376,
+   672.020298475396
+  ],
+  "radius": 564.9815389779889,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 706.0,
+  "g_max": 1792.0,
+  "sky": 2.2377777099609375,
+  "levels": 791,
+  "sec": 3.1134393215179443,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:21",
+   "SubSecTimeOriginal": "297",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04041",
+  "ok": true,
+  "origin": [
+   744,
+   2242
+  ],
+  "center": [
+   672.2873009555715,
+   673.4792836524225
+  ],
+  "radius": 565.1945041347318,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1676.0,
+  "sky": 2.287222146987915,
+  "levels": 783,
+  "sec": 3.120478868484497,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:22",
+   "SubSecTimeOriginal": "287",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04042",
+  "ok": true,
+  "origin": [
+   736,
+   2242
+  ],
+  "center": [
+   672.61491567135,
+   672.8010293450079
+  ],
+  "radius": 564.9558099724458,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1692.0,
+  "sky": 2.2527778148651123,
+  "levels": 789,
+  "sec": 3.118478536605835,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:23",
+   "SubSecTimeOriginal": "319",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04043",
+  "ok": true,
+  "origin": [
+   728,
+   2242
+  ],
+  "center": [
+   673.3940216766291,
+   671.9576955434186
+  ],
+  "radius": 564.7840382397292,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1772.0,
+  "sky": 2.4955556392669678,
+  "levels": 792,
+  "sec": 0.8085780143737793,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:24",
+   "SubSecTimeOriginal": "336",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04044",
+  "ok": true,
+  "origin": [
+   722,
+   2242
+  ],
+  "center": [
+   672.838441977261,
+   671.711396795381
+  ],
+  "radius": 565.3801308804289,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 704.0,
+  "g_max": 1760.0,
+  "sky": 2.191666603088379,
+  "levels": 794,
+  "sec": 0.7930386066436768,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:25",
+   "SubSecTimeOriginal": "323",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04045",
+  "ok": true,
+  "origin": [
+   714,
+   2240
+  ],
+  "center": [
+   673.3675590332109,
+   672.9513443612132
+  ],
+  "radius": 565.4226357454459,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1692.0,
+  "sky": 2.334444522857666,
+  "levels": 785,
+  "sec": 0.7850136756896973,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:26",
+   "SubSecTimeOriginal": "349",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04046",
+  "ok": true,
+  "origin": [
+   708,
+   2240
+  ],
+  "center": [
+   672.5938917419539,
+   672.6638577752997
+  ],
+  "radius": 565.1699387517111,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1708.0,
+  "sky": 2.2783334255218506,
+  "levels": 786,
+  "sec": 0.7925307750701904,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:27",
+   "SubSecTimeOriginal": "332",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04047",
+  "ok": true,
+  "origin": [
+   700,
+   2240
+  ],
+  "center": [
+   672.6892986172029,
+   672.1778309145043
+  ],
+  "radius": 564.9467466567988,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1716.0,
+  "sky": 2.0722222328186035,
+  "levels": 782,
+  "sec": 0.8165888786315918,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:28",
+   "SubSecTimeOriginal": "364",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04048",
+  "ok": true,
+  "origin": [
+   692,
+   2238
+  ],
+  "center": [
+   673.4707447714379,
+   672.0624032956903
+  ],
+  "radius": 565.4921149170132,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1784.0,
+  "sky": 2.2266666889190674,
+  "levels": 795,
+  "sec": 0.8030638694763184,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:29",
+   "SubSecTimeOriginal": "390",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04049",
+  "ok": true,
+  "origin": [
+   686,
+   2238
+  ],
+  "center": [
+   672.6022908925042,
+   672.0333232191847
+  ],
+  "radius": 565.6957787057688,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1796.0,
+  "sky": 2.3527777194976807,
+  "levels": 785,
+  "sec": 0.7824952602386475,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:30",
+   "SubSecTimeOriginal": "354",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04050",
+  "ok": true,
+  "origin": [
+   680,
+   2236
+  ],
+  "center": [
+   672.4599273145145,
+   672.8887845722329
+  ],
+  "radius": 565.9262101255553,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1704.0,
+  "sky": 2.1027777194976807,
+  "levels": 790,
+  "sec": 0.737389087677002,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:31",
+   "SubSecTimeOriginal": "296",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04051",
+  "ok": true,
+  "origin": [
+   672,
+   2236
+  ],
+  "center": [
+   673.2846035015059,
+   672.6154660552234
+  ],
+  "radius": 565.0769362231902,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1708.0,
+  "sky": 2.3272221088409424,
+  "levels": 784,
+  "sec": 0.7639257907867432,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:32",
+   "SubSecTimeOriginal": "363",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04052",
+  "ok": true,
+  "origin": [
+   666,
+   2236
+  ],
+  "center": [
+   672.4447781672961,
+   671.9685054531415
+  ],
+  "radius": 565.1773984579731,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1736.0,
+  "sky": 2.137777805328369,
+  "levels": 801,
+  "sec": 0.7518806457519531,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:33",
+   "SubSecTimeOriginal": "390",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04053",
+  "ok": true,
+  "origin": [
+   658,
+   2236
+  ],
+  "center": [
+   672.0844274119404,
+   672.1004783387671
+  ],
+  "radius": 565.2618139308045,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1688.0,
+  "sky": 2.1683332920074463,
+  "levels": 798,
+  "sec": 0.7478790283203125,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:34",
+   "SubSecTimeOriginal": "379",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04054",
+  "ok": true,
+  "origin": [
+   650,
+   2234
+  ],
+  "center": [
+   672.9184305903157,
+   673.1045373852071
+  ],
+  "radius": 565.5828291484028,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1708.0,
+  "sky": 2.0199999809265137,
+  "levels": 790,
+  "sec": 0.7508821487426758,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:35",
+   "SubSecTimeOriginal": "419",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04055",
+  "ok": true,
+  "origin": [
+   642,
+   2234
+  ],
+  "center": [
+   673.4507331715586,
+   672.3330309280846
+  ],
+  "radius": 565.5414890918065,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1752.0,
+  "sky": 2.1877777576446533,
+  "levels": 800,
+  "sec": 0.7338688373565674,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:36",
+   "SubSecTimeOriginal": "434",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04056",
+  "ok": true,
+  "origin": [
+   636,
+   2234
+  ],
+  "center": [
+   671.7991280955273,
+   672.2789404771297
+  ],
+  "radius": 565.3835396026714,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1756.0,
+  "sky": 2.1649999618530273,
+  "levels": 797,
+  "sec": 0.7268414497375488,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:37",
+   "SubSecTimeOriginal": "456",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04057",
+  "ok": true,
+  "origin": [
+   630,
+   2232
+  ],
+  "center": [
+   672.4222269238867,
+   673.382492625306
+  ],
+  "radius": 565.4066065126411,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1732.0,
+  "sky": 2.1533334255218506,
+  "levels": 795,
+  "sec": 0.7579150199890137,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:38",
+   "SubSecTimeOriginal": "379",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04058",
+  "ok": true,
+  "origin": [
+   622,
+   2232
+  ],
+  "center": [
+   672.2963950676578,
+   673.1823425164594
+  ],
+  "radius": 565.4007468573938,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1740.0,
+  "sky": 2.3499999046325684,
+  "levels": 798,
+  "sec": 0.7498857975006104,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:39",
+   "SubSecTimeOriginal": "459",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04059",
+  "ok": true,
+  "origin": [
+   614,
+   2232
+  ],
+  "center": [
+   672.9287332313575,
+   671.7943659457542
+  ],
+  "radius": 565.1991467441162,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1748.0,
+  "sky": 2.2088890075683594,
+  "levels": 798,
+  "sec": 0.7363486289978027,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:40",
+   "SubSecTimeOriginal": "484",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04060",
+  "ok": true,
+  "origin": [
+   608,
+   2230
+  ],
+  "center": [
+   672.0488177018674,
+   673.1414140576567
+  ],
+  "radius": 565.527089768432,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1724.0,
+  "sky": 2.237222194671631,
+  "levels": 792,
+  "sec": 0.7428882122039795,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:41",
+   "SubSecTimeOriginal": "467",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04061",
+  "ok": true,
+  "origin": [
+   600,
+   2230
+  ],
+  "center": [
+   672.8875601288842,
+   672.2729678410856
+  ],
+  "radius": 565.5422176266346,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1732.0,
+  "sky": 2.2850000858306885,
+  "levels": 792,
+  "sec": 0.7363941669464111,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:42",
+   "SubSecTimeOriginal": "499",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04062",
+  "ok": true,
+  "origin": [
+   594,
+   2230
+  ],
+  "center": [
+   672.0129927015316,
+   671.7889005519341
+  ],
+  "radius": 565.7384063206495,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1664.0,
+  "sky": 2.1322221755981445,
+  "levels": 795,
+  "sec": 0.7369091510772705,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:43",
+   "SubSecTimeOriginal": "467",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04063",
+  "ok": true,
+  "origin": [
+   586,
+   2228
+  ],
+  "center": [
+   673.2554936336323,
+   672.923669835533
+  ],
+  "radius": 565.5914805912375,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1724.0,
+  "sky": 2.180000066757202,
+  "levels": 791,
+  "sec": 0.756939172744751,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:44",
+   "SubSecTimeOriginal": "514",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04064",
+  "ok": true,
+  "origin": [
+   580,
+   2228
+  ],
+  "center": [
+   671.8624726908943,
+   672.509301826663
+  ],
+  "radius": 565.6114919911867,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1684.0,
+  "sky": 2.1161110401153564,
+  "levels": 796,
+  "sec": 0.7539565563201904,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:45",
+   "SubSecTimeOriginal": "442",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04065",
+  "ok": true,
+  "origin": [
+   572,
+   2228
+  ],
+  "center": [
+   671.9533118504003,
+   671.8855411664426
+  ],
+  "radius": 565.5448823649889,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1716.0,
+  "sky": 2.1727778911590576,
+  "levels": 790,
+  "sec": 0.7464244365692139,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:46",
+   "SubSecTimeOriginal": "547",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04066",
+  "ok": true,
+  "origin": [
+   564,
+   2226
+  ],
+  "center": [
+   673.0645884536732,
+   673.3404072781714
+  ],
+  "radius": 565.722467174497,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 708.0,
+  "g_max": 1704.0,
+  "sky": 1.84333336353302,
+  "levels": 787,
+  "sec": 0.7509500980377197,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:47",
+   "SubSecTimeOriginal": "527",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04067",
+  "ok": true,
+  "origin": [
+   556,
+   2226
+  ],
+  "center": [
+   673.0476493001759,
+   672.5011573726729
+  ],
+  "radius": 565.5153415976827,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1788.0,
+  "sky": 2.069999933242798,
+  "levels": 792,
+  "sec": 0.7352969646453857,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:48",
+   "SubSecTimeOriginal": "563",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04068",
+  "ok": true,
+  "origin": [
+   550,
+   2226
+  ],
+  "center": [
+   672.8221233006705,
+   672.2105695601094
+  ],
+  "radius": 565.6040995340675,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1688.0,
+  "sky": 2.0805554389953613,
+  "levels": 789,
+  "sec": 0.7232820987701416,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:49",
+   "SubSecTimeOriginal": "478",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04069",
+  "ok": true,
+  "origin": [
+   544,
+   2224
+  ],
+  "center": [
+   671.6019759488327,
+   673.0678623354061
+  ],
+  "radius": 565.7557258048278,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1768.0,
+  "sky": 2.0266666412353516,
+  "levels": 795,
+  "sec": 0.7137484550476074,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:50",
+   "SubSecTimeOriginal": "532",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04070",
+  "ok": true,
+  "origin": [
+   536,
+   2224
+  ],
+  "center": [
+   672.1007498321765,
+   672.3065643380592
+  ],
+  "radius": 565.8686594125841,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1768.0,
+  "sky": 1.9199999570846558,
+  "levels": 786,
+  "sec": 0.7272908687591553,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:51",
+   "SubSecTimeOriginal": "566",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04071",
+  "ok": true,
+  "origin": [
+   528,
+   2222
+  ],
+  "center": [
+   672.3541417824033,
+   673.4593892182429
+  ],
+  "radius": 566.285637682179,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1720.0,
+  "sky": 2.0799999237060547,
+  "levels": 797,
+  "sec": 0.7267930507659912,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:52",
+   "SubSecTimeOriginal": "568",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04072",
+  "ok": true,
+  "origin": [
+   520,
+   2222
+  ],
+  "center": [
+   673.4504384544482,
+   672.0035051987493
+  ],
+  "radius": 565.8930895024462,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1744.0,
+  "sky": 2.01111102104187,
+  "levels": 793,
+  "sec": 0.7002246379852295,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:53",
+   "SubSecTimeOriginal": "601",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04073",
+  "ok": true,
+  "origin": [
+   514,
+   2222
+  ],
+  "center": [
+   672.8625811362515,
+   672.5685409710586
+  ],
+  "radius": 566.1019664245297,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1772.0,
+  "sky": 1.9061111211776733,
+  "levels": 800,
+  "sec": 0.7528111934661865,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:54",
+   "SubSecTimeOriginal": "511",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04074",
+  "ok": true,
+  "origin": [
+   506,
+   2222
+  ],
+  "center": [
+   672.5935199484336,
+   672.0185100122671
+  ],
+  "radius": 565.7924589773381,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1868.0,
+  "sky": 2.081111192703247,
+  "levels": 790,
+  "sec": 0.7608344554901123,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:55",
+   "SubSecTimeOriginal": "591",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04075",
+  "ok": true,
+  "origin": [
+   498,
+   2220
+  ],
+  "center": [
+   672.9225217197684,
+   673.3357933107591
+  ],
+  "radius": 565.9338263983132,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1712.0,
+  "sky": 2.0450000762939453,
+  "levels": 792,
+  "sec": 0.7653360366821289,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:56",
+   "SubSecTimeOriginal": "616",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04076",
+  "ok": true,
+  "origin": [
+   492,
+   2220
+  ],
+  "center": [
+   671.947573556271,
+   672.8259190674498
+  ],
+  "radius": 565.9858963461102,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1692.0,
+  "sky": 1.943333387374878,
+  "levels": 798,
+  "sec": 0.7588286399841309,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:57",
+   "SubSecTimeOriginal": "638",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04077",
+  "ok": true,
+  "origin": [
+   484,
+   2220
+  ],
+  "center": [
+   673.1702676258801,
+   671.6475548123194
+  ],
+  "radius": 566.0899055245184,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1816.0,
+  "sky": 2.059999942779541,
+  "levels": 802,
+  "sec": 0.7673542499542236,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:58",
+   "SubSecTimeOriginal": "666",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04078",
+  "ok": true,
+  "origin": [
+   478,
+   2218
+  ],
+  "center": [
+   671.9138006868425,
+   673.1759533499471
+  ],
+  "radius": 566.074795936688,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1736.0,
+  "sky": 2.0994443893432617,
+  "levels": 803,
+  "sec": 0.7417805194854736,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:13:59",
+   "SubSecTimeOriginal": "670",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04079",
+  "ok": true,
+  "origin": [
+   470,
+   2218
+  ],
+  "center": [
+   673.0302137145322,
+   672.4344683285667
+  ],
+  "radius": 566.2608760054846,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1732.0,
+  "sky": 2.168888807296753,
+  "levels": 791,
+  "sec": 0.7453358173370361,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:00",
+   "SubSecTimeOriginal": "670",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04080",
+  "ok": true,
+  "origin": [
+   464,
+   2218
+  ],
+  "center": [
+   671.5562972095427,
+   672.1418418693315
+  ],
+  "radius": 566.3290187319564,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1704.0,
+  "sky": 2.0283334255218506,
+  "levels": 791,
+  "sec": 0.7192535400390625,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:01",
+   "SubSecTimeOriginal": "668",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04081",
+  "ok": true,
+  "origin": [
+   456,
+   2218
+  ],
+  "center": [
+   672.9101068667321,
+   671.7319126392649
+  ],
+  "radius": 566.4242562432466,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1752.0,
+  "sky": 2.1516666412353516,
+  "levels": 795,
+  "sec": 0.7267510890960693,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:02",
+   "SubSecTimeOriginal": "653",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04082",
+  "ok": true,
+  "origin": [
+   450,
+   2216
+  ],
+  "center": [
+   671.9651159837952,
+   672.4941794146657
+  ],
+  "radius": 565.9352846705256,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1696.0,
+  "sky": 2.274444341659546,
+  "levels": 797,
+  "sec": 0.7327516078948975,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:03",
+   "SubSecTimeOriginal": "671",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04083",
+  "ok": true,
+  "origin": [
+   442,
+   2214
+  ],
+  "center": [
+   672.55494123055,
+   673.3279569389251
+  ],
+  "radius": 566.394413763771,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1708.0,
+  "sky": 2.0866665840148926,
+  "levels": 790,
+  "sec": 0.7152063846588135,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:04",
+   "SubSecTimeOriginal": "713",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04084",
+  "ok": true,
+  "origin": [
+   434,
+   2214
+  ],
+  "center": [
+   673.079672700555,
+   673.2586811316037
+  ],
+  "radius": 566.2561714186588,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1720.0,
+  "sky": 2.097222328186035,
+  "levels": 790,
+  "sec": 0.7202277183532715,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:05",
+   "SubSecTimeOriginal": "718",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04085",
+  "ok": true,
+  "origin": [
+   428,
+   2214
+  ],
+  "center": [
+   672.2586549516341,
+   671.8162975972346
+  ],
+  "radius": 566.2056051583818,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1716.0,
+  "sky": 2.1144444942474365,
+  "levels": 792,
+  "sec": 0.7212119102478027,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:06",
+   "SubSecTimeOriginal": "745",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04086",
+  "ok": true,
+  "origin": [
+   422,
+   2212
+  ],
+  "center": [
+   671.5840026381268,
+   673.1706702085021
+  ],
+  "radius": 566.3378725545706,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1704.0,
+  "sky": 1.9161111116409302,
+  "levels": 789,
+  "sec": 0.7352550029754639,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:07",
+   "SubSecTimeOriginal": "657",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04087",
+  "ok": true,
+  "origin": [
+   414,
+   2212
+  ],
+  "center": [
+   671.6621646677781,
+   672.6126691324871
+  ],
+  "radius": 566.6753370344205,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 710.0,
+  "g_max": 1688.0,
+  "sky": 1.9194444417953491,
+  "levels": 787,
+  "sec": 0.7267405986785889,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:08",
+   "SubSecTimeOriginal": "664",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04088",
+  "ok": true,
+  "origin": [
+   406,
+   2212
+  ],
+  "center": [
+   672.4036005626258,
+   672.0315391568715
+  ],
+  "radius": 566.4281465190916,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1852.0,
+  "sky": 1.8988889455795288,
+  "levels": 791,
+  "sec": 0.7382938861846924,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:09",
+   "SubSecTimeOriginal": "676",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04089",
+  "ok": true,
+  "origin": [
+   398,
+   2212
+  ],
+  "center": [
+   673.1988048568451,
+   671.6277021916299
+  ],
+  "radius": 566.2788735238315,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1792.0,
+  "sky": 1.8622221946716309,
+  "levels": 799,
+  "sec": 0.7377960681915283,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:10",
+   "SubSecTimeOriginal": "739",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04090",
+  "ok": true,
+  "origin": [
+   392,
+   2210
+  ],
+  "center": [
+   672.2146126070616,
+   671.881105575801
+  ],
+  "radius": 566.1100827585948,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1700.0,
+  "sky": 1.9472222328186035,
+  "levels": 787,
+  "sec": 0.7297730445861816,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:11",
+   "SubSecTimeOriginal": "751",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04091",
+  "ok": true,
+  "origin": [
+   384,
+   2210
+  ],
+  "center": [
+   673.1715029109696,
+   671.5704153425445
+  ],
+  "radius": 566.4693828314931,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1712.0,
+  "sky": 1.9094444513320923,
+  "levels": 793,
+  "sec": 0.7443404197692871,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:12",
+   "SubSecTimeOriginal": "686",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04092",
+  "ok": true,
+  "origin": [
+   376,
+   2208
+  ],
+  "center": [
+   672.7439071530252,
+   673.4902501467582
+  ],
+  "radius": 566.5016715862681,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1732.0,
+  "sky": 1.8955554962158203,
+  "levels": 795,
+  "sec": 0.7338454723358154,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:13",
+   "SubSecTimeOriginal": "772",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04093",
+  "ok": true,
+  "origin": [
+   370,
+   2208
+  ],
+  "center": [
+   672.3197125084371,
+   672.2133433778627
+  ],
+  "radius": 566.7762026003415,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1776.0,
+  "sky": 1.9872221946716309,
+  "levels": 791,
+  "sec": 0.7533535957336426,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:14",
+   "SubSecTimeOriginal": "714",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04094",
+  "ok": true,
+  "origin": [
+   362,
+   2208
+  ],
+  "center": [
+   673.4049189973234,
+   671.7138713333215
+  ],
+  "radius": 566.3978206148392,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1744.0,
+  "sky": 1.9866666793823242,
+  "levels": 791,
+  "sec": 0.7603538036346436,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:15",
+   "SubSecTimeOriginal": "721",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04095",
+  "ok": true,
+  "origin": [
+   356,
+   2206
+  ],
+  "center": [
+   672.2953011458017,
+   672.4809502798967
+  ],
+  "radius": 566.3813959650723,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1780.0,
+  "sky": 2.005000114440918,
+  "levels": 795,
+  "sec": 0.7503261566162109,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:16",
+   "SubSecTimeOriginal": "777",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04096",
+  "ok": true,
+  "origin": [
+   348,
+   2206
+  ],
+  "center": [
+   672.3770189192,
+   672.0953817217933
+  ],
+  "radius": 566.7080182350209,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1792.0,
+  "sky": 1.9622222185134888,
+  "levels": 797,
+  "sec": 0.7382991313934326,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:17",
+   "SubSecTimeOriginal": "817",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04097",
+  "ok": true,
+  "origin": [
+   340,
+   2206
+  ],
+  "center": [
+   673.4181797684837,
+   671.7170368298366
+  ],
+  "radius": 566.8055669770696,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 714.0,
+  "g_max": 1816.0,
+  "sky": 1.9072222709655762,
+  "levels": 795,
+  "sec": 0.6164062023162842,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:18",
+   "SubSecTimeOriginal": "827",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04102",
+  "ok": true,
+  "origin": [
+   304,
+   2202
+  ],
+  "center": [
+   672.6385828716093,
+   672.3570024094033
+  ],
+  "radius": 566.7525786218921,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1700.0,
+  "sky": 1.920555591583252,
+  "levels": 784,
+  "sec": 0.6178972721099854,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:23",
+   "SubSecTimeOriginal": "888",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04103",
+  "ok": true,
+  "origin": [
+   298,
+   2200
+  ],
+  "center": [
+   672.6116761142925,
+   673.2550889362801
+  ],
+  "radius": 566.8873768536286,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1796.0,
+  "sky": 1.8777778148651123,
+  "levels": 799,
+  "sec": 0.6078972816467285,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:24",
+   "SubSecTimeOriginal": "900",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ },
+ {
+  "name": "DSC04104",
+  "ok": true,
+  "origin": [
+   292,
+   2200
+  ],
+  "center": [
+   672.1716500057032,
+   672.6958957664365
+  ],
+  "radius": 567.112796552056,
+  "black": 512.0,
+  "white": 16383.0,
+  "g_median": 712.0,
+  "g_max": 1772.0,
+  "sky": 2.0638887882232666,
+  "levels": 796,
+  "sec": 0.5768425464630127,
+  "exif": {
+   "Model": "ILCE-7M4",
+   "DateTimeOriginal": "2021:01:01 00:14:25",
+   "SubSecTimeOriginal": "831",
+   "ExposureTime": "1/400",
+   "FNumber": "14",
+   "ISOSpeedRatings": "250",
+   "FocalLength": "600",
+   "LensModel": "FE 200-600mm F5.6-6.3 G OSS"
+  }
+ }
+]
