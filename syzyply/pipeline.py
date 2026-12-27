@@ -265,10 +265,10 @@ def run(src, out, cfg=None, cache=None, log=print, progress=None, cancel=None):
 
 def finish(rgb, A, B, rc, rad, first, used, cfg, out):
     with rawpy.imread(str(first)) as r:
-        wb = np.array(r.daylight_whitebalance[:3], float); C = fin.cam_to_srgb(r.rgb_xyz_matrix); flip = r.sizes.flip
+        wb = np.array(r.daylight_whitebalance[:3], float); xyz = r.rgb_xyz_matrix[:3].copy(); C = fin.cam_to_srgb(xyz); flip = r.sizes.flip
     wb /= wb[1]; s = cfg.scale; ctr, R = ((rc[0] + .5) * s - .5, (rc[1] + .5) * s - .5), rad * s
     lin = lambda z: np.einsum("ij,jhw->ihw", C, z * wb[:, None, None]).astype(np.float32)
-    rgb, A, B = lin(rgb), lin(A), lin(B)
+    cam = rgb; rgb, A, B = lin(rgb), lin(A), lin(B)
     Y = np.array([.2126, .7152, .0722], np.float32); lum, la, lb = (np.einsum("i,ihw->hw", Y, z) for z in (rgb, A, B))
     white = float(np.percentile(lum[al.disk_mask(lum.shape, ctr, R)], 99.97)) * 1.15  # 全体に一律の倍率
     img, info = rgb, dict(white=white)
@@ -283,10 +283,14 @@ def finish(rgb, A, B, rc, rad, first, used, cfg, out):
     o = lambda z: np.rot90(np.moveaxis(z, 0, -1) / white, rot).copy()
     meta = f"Syzyply v{VERSION} {len(used)} frames"
     fin.write_tiff(out / "stack_linear.tif", fin.to16(o(rgb)), False, meta + " linear sRGB primaries, unsharpened")
-    img = np.maximum(img, 0) / white
+    img = np.maximum(img, 0) / white; k, neutral = np.ones(3), 1 / wb
     if cfg.white_balance == "moon":  # 全体に一律の倍率。月面の場所ごとの色の違いは残る
         m = al.disk_mask(lum.shape, ctr, R * .95); avg = np.array([z[m].mean() for z in img]); k = (Y @ avg) / avg
         img = img * k[:, None, None]; info["moon_wb"] = k.tolist()
+        neutral = np.array([z[m].mean() for z in cam])
+    # レタッチ用: シャープ化もコントラスト調整もしない
+    fin.write_tiff(out / "retouch.tif", fin.to16(fin.srgb_encode(o(rgb * k[:, None, None]))), True, meta + " sRGB, unsharpened")
+    fin.write_dng(out / "stack.dng", np.rot90(np.moveaxis(cam, 0, -1), rot), white, xyz, neutral, used[0]["exif"].get("Model", ""), meta + " linear DNG, unsharpened")
     if cfg.tone_gamma != 1:
         l0 = np.maximum(np.einsum("i,ihw->hw", Y, img), 1e-5); img = img * np.minimum(l0, 1) ** (cfg.tone_gamma - 1)
     f = fin.to16(fin.srgb_encode(np.rot90(np.moveaxis(img, 0, -1), rot).copy())); fin.write_tiff(out / "final.tif", f, True, meta); fin.write_png(out / "final.png", f)

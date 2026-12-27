@@ -96,3 +96,16 @@ def test_crop_near_frame_edge(monkeypatch, cy, cx, ok):
         return
     c = rawio.load_crop("x"); g = c.cfa.astype(int)
     assert c.cfa.shape == (1344, 1344) and abs(c.origin[0] + c.center[0] - cy) < 1.5 and g[672, 673] - g[672, 672] == 1
+
+
+def test_dng_keeps_values_and_white_balance(tmp_path):
+    """別の実装 (LibRaw) で開き、黒・白・露出・ホワイトバランス・行列が書いた通りに読めること。"""
+    import rawpy
+    from syzyply.finish import write_dng
+    M = np.array([[.746, -.2365, -.0588], [-.5687, 1.3442, .2474], [-.0624, .1156, .6584]]); wb = np.array([2.4, 1, 1.7])
+    cam = np.random.default_rng(0).uniform(-5, 900, (200, 300, 3)).astype(np.float32); cam[0, 0] = 1300
+    write_dng(tmp_path / "あ.dng", cam, 1000.0, M, 1 / wb, "ILCE-7M4", "t")
+    with open(tmp_path / "あ.dng", "rb") as f, rawpy.imread(f) as r:
+        assert r.sizes.raw_height == 200 and r.sizes.raw_width == 300
+        got = (r.raw_image[..., :3].astype(float) - 1024) / (65535 - 1024) * 1300; assert abs(got - cam).max() < .02
+        w = np.array(r.camera_whitebalance[:3]); assert np.allclose(w / w[1], wb, rtol=1e-3); assert np.allclose(r.rgb_xyz_matrix[:3], M, atol=2e-3)

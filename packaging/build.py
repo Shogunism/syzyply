@@ -21,7 +21,7 @@ def main():
             d = lic / n / "_".join(f.parts[1:]); d.parent.mkdir(exist_ok=True); shutil.copy(f.locate(), d)
     shutil.copy(ROOT / "LICENSE", app / "LICENSE.txt"); shutil.copy(ROOT / "packaging/THIRD_PARTY.md", app)
     z = Path(shutil.make_archive(str(ROOT / f"dist/Syzyply-{__version__}-windows-x64"), "zip", ROOT / "dist", "Syzyply"))
-    h = hashlib.sha256(z.read_bytes()).hexdigest(); z.with_suffix(".zip.sha256").write_text(f"{h}  {z.name}\n")
+    h = hashlib.sha256(z.read_bytes()).hexdigest(); z.with_suffix(".zip.sha256").write_text(f"{h}  {z.name}\n", newline="\n")
     print(z, f"{z.stat().st_size / 1e6:.0f}MB", h)
 
 

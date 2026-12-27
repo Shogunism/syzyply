@@ -43,6 +43,18 @@ def test_manual_choice_survives_slider_and_reset(win):
     win.by_cnt.setChecked(True); win.cnt.setValue(5); assert len(used()) == 5
 
 
+def test_good_and_bad_values_are_marked(win):
+    from syzyply.gui.widgets import BAD, GOOD, verdict_grade
+    r = rows(); r[5]["focus_ratio"] = 2.4; r[6]["focus_ratio"] = 1.6; r[7]["focus_ratio"] = float("nan"); win._set_rows(r); m = win.model
+    def cell(name, c):
+        i = m.index([q["name"] for q in m.rows].index(name), c); f = m.data(i, Qt.ForegroundRole); return m.data(i), f and f.name()
+    assert cell("F19", 3)[0].endswith("▲") and cell("F19", 3)[1] == GOOD and cell("F03", 3)[1] == BAD and cell("F11", 3)[1] not in (GOOD, BAD)
+    assert [cell(f, 4) [1] for f in ("F08", "F05")] == [GOOD, BAD] and all(cell(f, 4)[1] not in (GOOD, BAD) for f in ("F06", "F07"))
+    assert cell("F00", 5)[1] == BAD and not any(cell("F19", 6 + [k for k, _ in METRICS].index(k))[0].endswith(("▲", "▼")) for k in ("mfgs", "mfgs_smooth"))
+    assert [verdict_grade(v) for v in ("有効", "わずかに有効", "差なし", "わずかに逆効果", "ぼけた", "正常", "要注意")] == [1, 1, 0, -1, -1, 1, -1]
+    win._set_rows([]); win._set_rows(rows(3))
+
+
 def test_settings_roundtrip(win, tmp_path):
     win._set_rows(rows()); Config(top_count=7, combine="sigma", tone_gamma=1.2, local_align=False, exclude=["F19"]).save(tmp_path / "s.json"); win.apply_settings(tmp_path / "s.json")
     c = win.config(); assert (c.top_count, c.combine, c.tone_gamma, c.local_align, c.exclude) == (7, "sigma", 1.2, False, ["F19"])
@@ -60,6 +72,9 @@ def test_cancel_resume_stack_and_export(win, tmp_path):
     win.start_run(); win.pump(lambda: win.job is None); assert len(win.results) == 1 and not win.errs, win.errs
     d = next(iter(win.results.values())); assert len(json.loads((d / "result.json").read_text(encoding="utf8"))["frames"]) == 5
     win.export(d, tmp_path / "a.linear.tif"); assert (tmp_path / "a.linear.tif").read_bytes() == (d / "stack_linear.tif").read_bytes()
+    for name, kind, want in (("b.tif", "retouch.tif", "retouch.tif"), ("c.dng", "final.tif", "stack.dng"), ("d", "stack.dng", "stack.dng"), ("e.tif", None, "final.tif")):
+        win.export(d, tmp_path / name, kind); assert (tmp_path / (name if "." in name else name + ".dng")).read_bytes() == (d / want).read_bytes()
+    (d / "stack.dng").unlink(); win.export(d, tmp_path / "f.dng"); assert "もう一度合成" in win.errs.pop() and not (tmp_path / "f.dng").exists()
     before = (d / "final.tif").read_bytes(); win.export(d, d / "final.tif"); assert win.errs.pop() and (d / "final.tif").read_bytes() == before
     win.o_combine.setCurrentIndex(win.o_combine.findData("sigma")); win.start_run(); win.pump(lambda: "合成" in win.stage.text() and win.bar.maximum() > 0); win.cancel(); win.pump(lambda: win.job is None)
     assert not win.errs and not list((tmp_path / "出力 先/cache").glob("cube*"))

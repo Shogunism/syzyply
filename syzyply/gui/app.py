@@ -23,11 +23,13 @@ from ..focus import verdict
 from ..pipeline import _paths, rank, run, score_all
 from ..rawio import read_crop
 from ..verify import crop_views, headline, save_report, verify
-from .widgets import MUTED, ImageView, RankModel, ScoreChart, SnrChart
+from .widgets import MARK, MUTED, ImageView, RankModel, ScoreChart, SnrChart, focus_grade, tint, verdict_grade
 from .worker import Job, Thumbs, to_qimage, view8
 
 METHOD = {"cfa": "生画素を直接", "linear": "線形"}
 COMBINE = {"mean": "平均", "weighted": "重み付け", "sigma": "外れ値除去", "median": "中央値"}
+EXPORT = {"仕上げ済み TIFF 16bit (*.tif)": "final.tif", "レタッチ用 TIFF 16bit・シャープ化前 (*.tif)": "retouch.tif", "レタッチ用 DNG・ホワイトバランス調整可 (*.dng)": "stack.dng",
+          "仕上げ済み PNG 16bit (*.png)": "final.png", "リニア TIFF 16bit・シャープ化前 (*.linear.tif)": "stack_linear.tif"}
 BATCH = (5, 10, 20, 30, 50, 100)
 STYLE = """
 * { font-family: 'Yu Gothic UI', 'Meiryo UI'; font-size: 13px; }
@@ -235,9 +237,10 @@ class Main(QMainWindow):
             fr = float(np.nanmedian([r["focus_ratio"] for r in used])) if used else float("nan"); man = len(self.include) + len(self.exclude)
             self.summary.setText(f"採用 {len(used)}枚 / {len(rows)}枚　　除外 {sum(bool(r['reject']) for r in rows)}枚　　手動変更 {man}枚　　採用分のピント: 理想の {fr:.2f}倍（{verdict(fr)}）")
             self.info["ピント"].setText(f"ぼけ幅は理想の {fr:.2f}倍 — {verdict(fr)}")
+            g = focus_grade(fr); self.info["ピント"].setStyleSheet(f"color:{tint(g).name()}" if g else "")
         else:
             self.summary.setText("先に「1 読み込み」で評価してください")
-            for l in self.info.values(): l.setText("-")
+            for l in self.info.values(): l.setText("-"); l.setStyleSheet("")
         self._forget_verify([r["name"] for r in used])
         if fresh: self._fill_grid()
         else: self._mark_grid()
@@ -290,7 +293,7 @@ class Main(QMainWindow):
         self.o_local = QCheckBox("大気のゆがみを局所的に補正"); self.o_local.setChecked(True)
         self.o_scale = QDoubleSpinBox(); self.o_scale.setRange(1, 3); self.o_scale.setSingleStep(.5); self.o_scale.setSuffix(" 倍")
         f.addRow("合成方法", self.o_combine); f.addRow("方式", self.o_method); f.addRow("", self.o_local); f.addRow("出力の大きさ", self.o_scale); v.addWidget(g)
-        self.opts2 = g = QGroupBox("仕上げ（stack_linear.tif には影響しません）"); f = QFormLayout(g)
+        self.opts2 = g = QGroupBox("仕上げ（レタッチ用の出力には影響しません）"); f = QFormLayout(g)
         self.o_sharp = QCheckBox("シャープ化する"); self.o_sharp.setChecked(True)
         self.o_wb = combo([("月面を無彩色に", "moon"), ("カメラの昼光", "daylight")])
         self.o_tone = QDoubleSpinBox(); self.o_tone.setRange(.5, 3); self.o_tone.setSingleStep(.1); self.o_tone.setValue(self.cfg.tone_gamma); self.o_tone.setToolTip("1 で無調整")
@@ -464,12 +467,15 @@ class Main(QMainWindow):
         it = self.r_list.currentItem()
         if not it: return
         d = self.results[it.data(Qt.UserRole)]; base = "moon_" + d.name
-        p, _ = QFileDialog.getSaveFileName(self, "画像を保存", str(Path.home() / "Pictures" / (base + ".tif")), "16bit TIFF (*.tif);;16bit PNG (*.png);;シャープ化前のリニア TIFF (*.linear.tif)")
-        if p: self.export(d, Path(p))
+        p, kind = QFileDialog.getSaveFileName(self, "画像を保存", str(Path.home() / "Pictures" / (base + ".tif")), ";;".join(EXPORT))
+        if p: self.export(d, Path(p), EXPORT.get(kind))
 
-    def export(self, d, dst):
-        n = dst.name.lower(); src = d / ("stack_linear.tif" if n.endswith(".linear.tif") else "final.png" if n.endswith(".png") else "final.tif")
-        if not n.endswith((".tif", ".tiff", ".png")): dst = dst.with_name(dst.name + ".tif")
+    def export(self, d, dst, src=None):
+        """拡張子が優先。.tif だけは中身が複数あるので、選んだ種類 src で決める。"""
+        n = dst.name.lower(); ext = next((e for e in (".linear.tif", ".dng", ".png", ".tiff", ".tif") if n.endswith(e)), None)
+        if ext is None: ext = Path(src or "final.tif").suffix; dst = dst.with_name(dst.name + ext)
+        src = d / {".linear.tif": "stack_linear.tif", ".dng": "stack.dng", ".png": "final.png"}.get(ext, src if src and src.endswith(".tif") else "final.tif")
+        if not src.exists(): return self.error(f"この結果には {src.name} がありません。以前の版で作った結果です。もう一度合成すると作られます")
         if dst.exists() and dst.resolve() == src.resolve(): return self.error("同じファイルです。別の名前を指定してください")
         try: shutil.copyfile(src, dst)
         except OSError as e: return self.error(f"保存できませんでした: {e}")
@@ -511,7 +517,9 @@ class Main(QMainWindow):
     def _verified(self, r):
         res, views, out = r; self.v_head.setText(headline(res)); self.v_chart.set_result(res); fs = res["findings"]; self.v_table.setRowCount(len(fs))
         for i, f in enumerate(fs):
-            for c, t in enumerate((f["title"], f["verdict"], f"{f['ratio'][0]:.2f}倍" if f["ratio"] and f["key"] != "blur" else "-", f["text"])): self.v_table.setItem(i, c, QTableWidgetItem(t))
+            g = verdict_grade(f["verdict"])
+            for c, t in enumerate((f["title"], f["verdict"] + MARK[g], f"{f['ratio'][0]:.2f}倍" if f["ratio"] and f["key"] != "blur" else "-", f["text"])): self.v_table.setItem(i, c, QTableWidgetItem(t))
+            if g: self.v_table.item(i, 1).setForeground(tint(g))
         self.v_table.resizeRowsToContents()
         for (lab, view), (t, z) in zip(self.v_panes, views): lab.setText(t); view.set_image(to_qimage(z))
         self.tabs.setCurrentIndex(4); self.stage.setText(f"検証が終わりました: {out / 'verify.png'}")
