@@ -26,7 +26,8 @@ jobs:
           python -m pip install -q -r requirements.txt pyinstaller==6.22.3
           QT_QPA_PLATFORM=offscreen python -m pytest -q tests
           python scripts/make_sample.py sample 12
-          python scripts/gui_tour.py sample preview
+          python scripts/make_sample.py sample_nef 12 nikon
+          python scripts/gui_tour.py sample_nef preview
           python packaging/build.py > build.log 2>&1 || { tail -40 build.log; exit 1; }
           tail -3 build.log; grep "見つからない" build.log || true
           mkdir check; ditto -x -k dist/Syzyply-*.zip check; ls -la check/Syzyply check/Syzyply/licenses
@@ -34,10 +35,12 @@ jobs:
           codesign --verify --deep --strict "$app"; codesign -dv "$app"; file "$bin"; du -sh "$app"
           plutil -p "$app/Contents/Info.plist"; find "$app" -name "*av*.dylib" -o -name "libraw*" | head
           "$bin" selfcheck
-          "$bin" run --auto sample -o out_app
-          python -m syzyply run --auto sample -o out_src
-          python -c "import tifffile, numpy as np; print('ソースと一致', [np.array_equal(tifffile.imread(f'out_app/{f}'), tifffile.imread(f'out_src/{f}')) for f in ('final.tif', 'retouch.tif', 'stack.dng')])"
-          python -c "import tifffile; tifffile.imwrite('preview/final.tif', tifffile.imread('out_app/final.tif'), compression='zlib')"
+          for s in sample sample_nef; do
+            "$bin" run --auto $s -o out_app/$s
+            python -m syzyply run --auto $s -o out_src/$s
+          done
+          python -c "import tifffile, numpy as np; ok = [np.array_equal(tifffile.imread(f'out_app/{s}/{f}'), tifffile.imread(f'out_src/{s}/{f}')) for s in ('sample', 'sample_nef') for f in ('final.tif', 'retouch.tif', 'stack.dng')]; print('ソースと一致', ok); assert all(ok)"
+          python -c "import tifffile; tifffile.imwrite('preview/final.tif', tifffile.imread('out_app/sample_nef/final.tif'), compression='zlib')"
           # Finder から開くのと同じ起動
           open "$app"; sleep 25; pgrep -fl "Syzyply.app/Contents/MacOS" ; screencapture -x preview/desktop.png || true
           osascript -e 'tell application "Syzyply" to quit' || true  # Qt は「取り消し」と返してから自分で終わるので、実際に消えたかで判定する
