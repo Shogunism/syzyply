@@ -83,25 +83,31 @@ def _mean_warp(job):
     return acc
 
 
+def base_maps(rc0, half, link):
+    """測定する正方形の各画素が、その組の基準画像のどこに当たるか。"""
+    y0, x0 = (int(round(v)) - SIDE // 2 for v in rc0); y, x = np.mgrid[y0:y0 + SIDE, x0:x0 + SIDE].astype(np.float32)
+    if not half: return x, y
+    T, F = link  # B 組は、A 組の座標 -> B 組の基準 -> フレーム、と座標だけを合成する
+    return _apply(T, x + F[1][y0:y0 + SIDE, x0:x0 + SIDE], y + F[0][y0:y0 + SIDE, x0:x0 + SIDE])
+
+
+def bend(px, py, shifts, shape, sigma):
+    fy, fx = al.shift_field(shifts, shape, sigma); s = lambda z: cv2.remap(z, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return px + s(fx), py + s(fy)
+
+
 def _sum(job):
     """各条件の合計。1 フレームの補間は条件によらず必ず 1 回にそろえる。"""
     items, rc0, link, sigma, conds = job
-    y0, x0 = (int(round(v)) - SIDE // 2 for v in rc0); y, x = np.mgrid[y0:y0 + SIDE, x0:x0 + SIDE].astype(np.float32)
     acc = np.zeros((len(conds), 2, SIDE, SIDE), np.float32)
     for half, r, a, M_rough in items:
         want = [i for i, c in enumerate(conds) if r["name"] in c["names"][half]]
         if not want: continue
-        c = read_crop(r["crop"]); g = green_linear(c.cfa, c.black) * _norm(r); px, py = x, y
-        if half:  # B 組は、A 組の座標 -> B 組の基準 -> フレーム、と座標だけを合成する
-            T, F = link; px, py = x + F[1][y0:y0 + SIDE, x0:x0 + SIDE], y + F[0][y0:y0 + SIDE, x0:x0 + SIDE]; px, py = _apply(T, px, py)
-        done = {}
+        c = read_crop(r["crop"]); g = green_linear(c.cfa, c.black) * _norm(r); px, py = base_maps(rc0, half, link); done = {}
         for i in want:
             mode = conds[i]["align"]
             if mode not in done:
-                qx, qy = px, py
-                if mode == "local":
-                    fy, fx = al.shift_field(a["shifts"], g.shape, sigma); s = lambda z: cv2.remap(z, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-                    qx, qy = px + s(fx), py + s(fy)
+                qx, qy = bend(px, py, a["shifts"], g.shape, sigma) if mode == "local" else (px, py)
                 mx, my = _apply(M_rough if mode == "rough" else a["M"], qx, qy); done[mode] = cv2.remap(g, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT_101)
             acc[i, half] += done[mode]
     return acc
@@ -111,11 +117,15 @@ def _apply(M, x, y):
     return (M[0, 0] * x + M[0, 1] * y + M[0, 2]).astype(np.float32), (M[1, 0] * x + M[1, 1] * y + M[1, 2]).astype(np.float32)
 
 
+def split(pool):
+    """ABBA の順に配り、2 組の質をそろえる。"""
+    return [[r for i, r in enumerate(pool) if (i % 4 not in (0, 3)) == h] for h in (0, 1)]
+
+
 def plan(rows, seed=0):
     """比べる条件を決める。rows は rank() 済み。"""
     pool = [r for r in rows if not r["reject"] or r["used"]]; pool.sort(key=lambda r: r["rank"])
-    side = [0 if i % 4 in (0, 3) else 1 for i in range(len(pool))]  # ABBA の順に配り、2 組の質をそろえる
-    H = [[r for r, s in zip(pool, side) if s == h] for h in (0, 1)]; used = [[r["name"] for r in h if r["used"]] for h in H]
+    H = split(pool); used = [[r["name"] for r in h if r["used"]] for h in H]
     k = min(map(len, used)); m = min(map(len, H))
     if k < 2: raise ValueError("検証には採用フレームが 4 枚以上必要です")
     C = []
@@ -133,28 +143,34 @@ def plan(rows, seed=0):
     return H, C
 
 
+def align_halves(ex, H, cfg, cdir, progress=None, cancel=None):
+    """2 組を、基準画像も位置合わせも独立に処理する。(items, A 組の中心, 組どうしのつなぎ, その相関)"""
+    refs, centers, items = [], [], []
+    for h, rs in enumerate(H):
+        tag = "AB"[h]; b = rs[0]; c = read_crop(b["crop"]); rc, rad = tuple(float(v) for v in c.center), float(np.median([r["radius"] for r in rs]))
+        p0 = cdir / f"ref0.{b['name']}.{b['key']}.npy"
+        if not p0.exists(): np.save(p0, green_linear(c.cfa, c.black))
+        k0 = _key("ref0", b["key"], rc, rad)
+        a0 = _each(ex, _align, [(r, p0, k0, rc, rad, 0, cdir, None) for r in rs], f"検証 {tag}組の位置合わせ 1/2", progress, cancel)
+        ok = [(r, a) for r, a in zip(rs, a0) if "error" not in a and a["cc"] >= cfg.min_cc]
+        if len(ok) < 2: raise RuntimeError("位置合わせできたフレームが足りません")
+        k1 = _key("vref1", k0, [r["key"] for r, _ in ok]); p1 = cdir / f"vref1.{k1}.npy"
+        if not p1.exists():
+            jobs = [(r, a["M"]) for r, a in ok]; np.save(p1, sum(_each(ex, _mean_warp, [jobs[i::CHUNKS] for i in range(CHUNKS) if jobs[i::CHUNKS]], f"検証 {tag}組の基準画像", progress, cancel)) / len(ok))
+        a1 = _each(ex, _align_green, [(r, p1, k1, rc, rad, cdir, a["M"]) for r, a in ok], f"検証 {tag}組の位置合わせ 2/2", progress, cancel)
+        for (r, _), a in zip(ok, a1):
+            if "error" not in a: items.append((h, r, a, al.rigid(al.theta_of(a["M"]), r["center"][0] - rc[0], r["center"][1] - rc[1], rc)))
+        refs.append(np.load(p1)); centers.append((rc, rad))
+    (rcA, radA), (rcB, _) = centers
+    T, _ = al.register(refs[0], refs[1], rcA, rcB, radA); T, cc = al.register_affine(refs[0], refs[1], T, rcA, radA)
+    link = (T, al.shift_field(al.patch_shifts(refs[0], al.warp(refs[1], T), rcA, radA, 96, 48), refs[0].shape, cfg.field_sigma))
+    return items, rcA, link, float(cc)
+
+
 def verify(rows, cfg=None, cache="cache", log=print, progress=None, cancel=None):
     cfg = cfg or Config(); cdir = Path(cache); H, conds = plan(rows)
     with ProcessPoolExecutor(cfg.workers, initializer=_init) as ex:
-        refs, centers, items = [], [], []
-        for h, rs in enumerate(H):
-            tag = "AB"[h]; b = rs[0]; c = read_crop(b["crop"]); rc, rad = tuple(float(v) for v in c.center), float(np.median([r["radius"] for r in rs]))
-            p0 = cdir / f"ref0.{b['name']}.{b['key']}.npy"
-            if not p0.exists(): np.save(p0, green_linear(c.cfa, c.black))
-            k0 = _key("ref0", b["key"], rc, rad)
-            a0 = _each(ex, _align, [(r, p0, k0, rc, rad, 0, cdir, None) for r in rs], f"検証 {tag}組の位置合わせ 1/2", progress, cancel)
-            ok = [(r, a) for r, a in zip(rs, a0) if "error" not in a and a["cc"] >= cfg.min_cc]
-            if len(ok) < 2: raise RuntimeError("位置合わせできたフレームが足りません")
-            k1 = _key("vref1", k0, [r["key"] for r, _ in ok]); p1 = cdir / f"vref1.{k1}.npy"
-            if not p1.exists():
-                jobs = [(r, a["M"]) for r, a in ok]; np.save(p1, sum(_each(ex, _mean_warp, [jobs[i::CHUNKS] for i in range(CHUNKS) if jobs[i::CHUNKS]], f"検証 {tag}組の基準画像", progress, cancel)) / len(ok))
-            a1 = _each(ex, _align_green, [(r, p1, k1, rc, rad, cdir, a["M"]) for r, a in ok], f"検証 {tag}組の位置合わせ 2/2", progress, cancel)
-            for (r, _), a in zip(ok, a1):
-                if "error" not in a: items.append((h, r, a, al.rigid(al.theta_of(a["M"]), r["center"][0] - rc[0], r["center"][1] - rc[1], rc)))
-            refs.append(np.load(p1)); centers.append((rc, rad))
-        (rcA, radA), (rcB, _) = centers
-        T, _ = al.register(refs[0], refs[1], rcA, rcB, radA); T, cc = al.register_affine(refs[0], refs[1], T, rcA, radA)
-        link = (T, al.shift_field(al.patch_shifts(refs[0], al.warp(refs[1], T), rcA, radA, 96, 48), refs[0].shape, cfg.field_sigma))
+        items, rcA, link, cc = align_halves(ex, H, cfg, cdir, progress, cancel)
         good = [{r["name"] for h, r, *_ in items if h == g} for g in (0, 1)]
         for c in conds: c["names"] = [[n for n in c["names"][h] if n in good[h]] for h in (0, 1)]; c["frames"] = sum(map(len, c["names"]))
         conds = [c for c in conds if all(c["names"])]
@@ -167,7 +183,7 @@ def verify(rows, cfg=None, cache="cache", log=print, progress=None, cancel=None)
         out[c["key"]] = dict(label=c["label"], frames=fr, **measure(a, b, fr)); img[c["key"]] = (a, b)
     A, B = img["full"]; null = measure(A, np.rot90(B, 2)); f = spectra(A, B)[0]
     out["null"] = dict(label="陰性対照（片方を180度回す）", frames=0, **null)
-    res = dict(band_px=[1 / BAND[1], 1 / BAND[0]], freq=f.tolist(), halves=[len(h) for h in good], link_cc=float(cc), conditions=out, findings=findings(out))
+    res = dict(band_px=[1 / BAND[1], 1 / BAND[0]], freq=f.tolist(), halves=[len(h) for h in good], link_cc=cc, conditions=out, findings=findings(out))
     # 1 枚とスタックに「同じ」復元フィルタをかけた比較画像。違いはフレームの重ね合わせだけになる
     fn = _fnumber(rows[0]["exif"]) or 8.0; es = np.nanmedian([r["edge_sigma"] for r in rows if r["used"]])
     sig = cfg.psf_sigma or float(np.sqrt(max(es ** 2 - (.42 * .55 * fn / cfg.pixel_um) ** 2 - 1 / 12, .05)))

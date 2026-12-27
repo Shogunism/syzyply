@@ -94,3 +94,19 @@ def test_verify_tab_shows_result_and_forgets_it_when_selection_changes(win, tmp_
     win.cnt.setValue(8); win.start_verify(); win.pump(lambda: win.job is None); assert not win.errs, win.errs
     assert "有効" in win.v_head.text() and win.v_table.rowCount() >= 6 and win.tabs.currentIndex() == 4 and len(list((tmp_path / "o").glob("検証_*/verify.png"))) == 1
     win.cnt.setValue(6); assert win.v_table.rowCount() == 0 and "もう一度" in win.v_head.text()
+
+
+def test_advice_is_applied_and_forgotten_when_frames_change(win):
+    from dataclasses import replace
+    win._set_rows(rows()); best = replace(win.config(), top_percent=50.0, method="linear", local_align=False, combine="sigma")
+    res = dict(changed=True, vs_default=[1.2, 1.1, 1.3], vs_single=4.0, frames=8, config=dict(top_percent=50.0, method="linear", local_align=False, combine="sigma"), steps=[], tips=["t"], foreign_px=0)
+    win._advised((best, res, None)); c = win.config(); assert (c.top_percent, c.method, c.local_align, c.combine) == (50.0, "linear", False, "sigma") and "1.20倍" in win.adv.text() and not win.errs
+    win.pct.setValue(80); assert "1.20倍" in win.adv.text()
+    win.toggle("F19", False); assert "もう一度" in win.adv.text()
+
+
+@real
+def test_easy_mode_runs_from_the_screen(win, tmp_path):
+    win.add_src(sorted(RAW.glob("*.ARW"))[:8]); win.out.setText(str(tmp_path / "o")); win.start_score(); win.pump(lambda: win.job is None)
+    win.b_easy.click(); win.pump(lambda: win.job is None, 240); assert not win.errs and len(win.results) == 1, win.errs
+    d = next(iter(win.results.values())); assert (d / "advice.json").exists() and (d / "final.tif").exists() and "1枚の" in win.adv.text()

@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComb
                                QRadioButton, QSlider, QSpinBox, QSplitter, QTableView, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
 from .. import __version__
+from ..advise import NAMES, advise, headline as advice_headline, lines as advice_lines, save as save_advice
 from ..align import shift_field, warp_local
 from ..config import Config
 from ..develop import green_linear
@@ -30,6 +31,7 @@ METHOD = {"cfa": "生画素を直接", "linear": "線形"}
 COMBINE = {"mean": "平均", "weighted": "重み付け", "sigma": "外れ値除去", "median": "中央値"}
 EXPORT = {"仕上げ済み TIFF 16bit (*.tif)": "final.tif", "レタッチ用 TIFF 16bit・シャープ化前 (*.tif)": "retouch.tif", "レタッチ用 DNG・ホワイトバランス調整可 (*.dng)": "stack.dng",
           "仕上げ済み PNG 16bit (*.png)": "final.png", "リニア TIFF 16bit・シャープ化前 (*.linear.tif)": "stack_linear.tif"}
+ADVICE = "採用率・積み方・補正・合成方法を写真ごとに測って選びます。初回は200枚で3分前後かかります。"
 BATCH = (5, 10, 20, 30, 50, 100)
 STYLE = """
 * { font-family: 'Yu Gothic UI', 'Meiryo UI'; font-size: 13px; }
@@ -242,6 +244,7 @@ class Main(QMainWindow):
             self.summary.setText("先に「1 読み込み」で評価してください")
             for l in self.info.values(): l.setText("-"); l.setStyleSheet("")
         self._forget_verify([r["name"] for r in used])
+        if getattr(self, "adv_for", None) not in (None, self._pool()): self.adv_for = None; self.adv.setText("写真の選び方が変わりました。もう一度調べてください"); self.adv.setToolTip(""); self.adv.setMinimumHeight(0); self.adv.setStyleSheet(f"color:{MUTED}")
         if fresh: self._fill_grid()
         else: self._mark_grid()
         self._sync_enabled()
@@ -282,6 +285,10 @@ class Main(QMainWindow):
     def _stack_tab(self):
         w = QWidget(); h = QHBoxLayout(w); h.setContentsMargins(0, 12, 0, 6); left = QWidget(); left.setFixedWidth(370); v = QVBoxLayout(left); v.setContentsMargins(0, 0, 10, 0)
         self.s_used = QLabel(); self.s_used.setWordWrap(True); v.addWidget(self.s_used)
+        g = QGroupBox("自動判断"); gv = QVBoxLayout(g)
+        self.b_easy = button("おまかせで合成", lambda: self.start_advise(True), True, "この写真に合う重ね方を実測で選び、そのまま合成します")
+        self.b_advise = button("調べるだけ", lambda: self.start_advise(False), tip="おすすめの設定を下の欄に反映します。合成はしません")
+        self.adv = note(ADVICE); gv.addLayout(row(self.b_easy, self.b_advise)); gv.addWidget(self.adv); v.addWidget(g)
         self.opts = g = QGroupBox("合成"); f = QFormLayout(g)
         def combo(items):
             c = QComboBox()
@@ -298,11 +305,11 @@ class Main(QMainWindow):
         self.o_wb = combo([("月面を無彩色に", "moon"), ("カメラの昼光", "daylight")])
         self.o_tone = QDoubleSpinBox(); self.o_tone.setRange(.5, 3); self.o_tone.setSingleStep(.1); self.o_tone.setValue(self.cfg.tone_gamma); self.o_tone.setToolTip("1 で無調整")
         f.addRow("", self.o_sharp); f.addRow("色", self.o_wb); f.addRow("コントラスト", self.o_tone); v.addWidget(g)
-        self.b_run = button("この設定で合成", self.start_run, True); self.b_cfg = button("設定を読み込む", self.load_settings, tip="以前の settings.json を開き、選別と合成の設定を復元します"); v.addSpacing(6); v.addLayout(row(self.b_run, self.b_cfg))
+        self.b_run = button("この設定で合成", self.start_run); self.b_cfg = button("設定を読み込む", self.load_settings, tip="以前の settings.json を開き、選別と合成の設定を復元します"); v.addSpacing(6); v.addLayout(row(self.b_run, self.b_cfg))
         self.batch_box = g = QGroupBox("採用率を変えてまとめて合成"); gl = QGridLayout(g); self.batch = {}
         for i, p in enumerate(BATCH): c = QCheckBox("全て" if p == 100 else f"上位 {p}%"); c.setChecked(p in (10, 30, 100)); self.batch[p] = c; gl.addWidget(c, i // 3, i % 3)
         self.b_batch = button("まとめて合成", self.start_batch); gl.addWidget(self.b_batch, 2, 0, 1, 2); v.addWidget(g)
-        self.logbox = QPlainTextEdit(); self.logbox.setReadOnly(True); self.logbox.setMaximumBlockCount(2000); self.logbox.setPlaceholderText("処理の記録"); v.addWidget(self.logbox, 1)
+        self.logbox = QPlainTextEdit(); self.logbox.setReadOnly(True); self.logbox.setMaximumBlockCount(2000); self.logbox.setMinimumHeight(40); self.logbox.setPlaceholderText("処理の記録"); v.addWidget(self.logbox, 1)
         rw = QWidget(); rv = QVBoxLayout(rw); rv.setContentsMargins(0, 0, 0, 0)
         self.a_frame = QComboBox(); self.a_frame.setMinimumWidth(170); self.a_frame.currentIndexChanged.connect(self.show_align)
         self.a_mode = combo([("基準と交互に表示", "blink"), ("差分", "diff"), ("このフレーム", "frame"), ("基準", "ref")]); self.a_mode.currentIndexChanged.connect(self.show_align)
@@ -323,6 +330,9 @@ class Main(QMainWindow):
     def apply_settings(self, path):
         try: c = Config.load(path); c.validate()
         except (ValueError, OSError, TypeError, AttributeError) as e: return self.error(f"設定を読めません: {e}")
+        self._apply_config(c); self.stage.setText("設定を読み込みました" + ("（採用率は整数に丸めました）" if c.top_percent != round(c.top_percent) else ""))
+
+    def _apply_config(self, c):
         names = {r["name"] for r in self.rows}; self.include, self.exclude = set(c.include) & names, set(c.exclude) & names; self.cfg = c
         ws = (self.pct, self.slider, self.cnt, self.by_pct, self.by_cnt)
         for x in ws: x.blockSignals(True)
@@ -331,7 +341,6 @@ class Main(QMainWindow):
         for x in ws: x.blockSignals(False)
         for w, v in ((self.o_combine, c.combine), (self.o_method, c.method), (self.o_wb, c.white_balance)): w.setCurrentIndex(w.findData(v))
         self.o_local.setChecked(c.local_align); self.o_scale.setValue(c.scale); self.o_sharp.setChecked(c.sharpen); self.o_tone.setValue(c.tone_gamma); self._mode()
-        self.stage.setText("設定を読み込みました" + ("（採用率は整数に丸めました）" if c.top_percent != round(c.top_percent) else ""))
 
     def _next_dir(self, base, cfg, n):
         k = max([int(m[1]) for p in base.glob("*") if p.is_dir() and (m := re.match(r"(\d+)_", p.name))], default=0) + 1
@@ -359,6 +368,34 @@ class Main(QMainWindow):
     @staticmethod
     def _why(e):
         return "「外れ値を除いた平均」と「中央値」は、方式を「自動」か「線形デモザイク」にしてください" if "sigma/median" in str(e) else str(e)
+
+    def start_advise(self, then_run):
+        """実測でおすすめを選ぶ。then_run なら続けて合成まで行う。"""
+        try: base = self.base(); cfg = self.config()
+        except (ValueError, OSError) as e: return self.error(self._why(e))
+        rows, src = copy.deepcopy(self.rows), list(self.src)
+        def work(log, prog, stop):
+            log("自動判断"); best, res = advise(rows, cfg, base / "cache", log, prog, stop); d = None
+            if then_run:
+                d = self._next_dir(base, best, res["frames"]); log(f"{res['frames']}枚を合成 -> {d.name}"); run(src, d, best, base / "cache", log, prog, stop)
+            save_advice(res, d or base / f"自動判断_{len(rows)}枚"); return best, res, d
+        self._start(work, self._advised)
+
+    def _advised(self, r):
+        best, res, d = r; self._apply_config(best); self._show_advice(res)
+        if d: self._stacked([d]); self.stage.setText(f"おまかせの合成が終わりました: {advice_headline(res)}")
+        else: self.stage.setText("おすすめを設定に反映しました。「この設定で合成」で合成できます")
+
+    def _show_advice(self, res):
+        c = res["config"]; pct = "全部" if c["top_percent"] == 100 else f"上位 {c['top_percent']:.0f}%"
+        g = 1 if res["changed"] else 0; self.adv.setStyleSheet("color:#efefef"); self.adv.setToolTip("\n".join(advice_lines(res)))
+        self.adv.setText((f"<b style='color:{tint(1).name()}'>標準の {res['vs_default'][0]:.2f}倍 ▲</b>" if g and res["vs_default"][0] > 1 else f"<b>{'異物を除く設定を選択' if g else '標準の設定が最適'}</b>") +
+                         f"　細部のSNRは 1枚の {res['vs_single']:.1f}倍<br>{res['frames']}枚（{pct}）・{NAMES[c['method']]}・局所補正{'あり' if c['local_align'] else 'なし'}・{NAMES[c['combine']]}<br>" + "<br>".join("提案: " + t for t in res["tips"]))
+        self.adv.setMinimumHeight(self.adv.heightForWidth(self.adv.width())); self.adv_for = self._pool()
+
+    def _pool(self):
+        """自動判断の前提になる写真。採用率を動かしただけでは変わらない。"""
+        return [r["name"] for r in self.rows], sorted(self.include), sorted(self.exclude)
 
     def start_batch(self):
         ps = [p for p, c in self.batch.items() if c.isChecked()]
@@ -552,7 +589,7 @@ class Main(QMainWindow):
         busy, ok = self.job is not None, bool(self.rows); used = sum(r["used"] for r in self.rows)
         for b in (self.b_folder, self.b_files, self.b_remove, self.b_out, self.out): b.setEnabled(not busy)
         self.b_score.setEnabled(bool(self.src) and not busy); self.stop.setEnabled(busy)
-        for b in (self.b_run, self.b_batch, self.b_verify): b.setEnabled(ok and used > 0 and not busy)
+        for b in (self.b_run, self.b_batch, self.b_verify, self.b_easy, self.b_advise): b.setEnabled(ok and used > 0 and not busy)
         self.b_cfg.setEnabled(ok and not busy); self.b_save.setEnabled(self.r_list.currentItem() is not None)
         self.s_used.setText(f"{used}枚を合成します（「2 品質評価」で変更できます）" if ok else "先に「1 読み込み」で評価してください")
 
