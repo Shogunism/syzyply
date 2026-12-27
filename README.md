@@ -84,7 +84,7 @@ py -3.12 -m venv .venv
 <details>
 <summary>配布版の作り方</summary>
 
-`syzyply/__init__.py` の版と `packaging/RELEASE_NOTES.md` を更新して、`v0.3.0` のようなタグを push すると、GitHub Actions がテストからリリースまで済ませます。手元で作るなら:
+`syzyply/__init__.py` の版を上げ、`packaging/notes/v0.3.0.md` のようにリリース文を書いて、`v0.3.0` のようなタグを push すると、GitHub Actions がテストからリリースまで済ませます。手元で作るなら:
 
 ```powershell
 .venv\Scripts\python -m pip install pyinstaller==6.22.3

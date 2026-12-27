@@ -44,4 +44,4 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Syzyply-*.zip dist/Syzyply-*.sha256 --verify-tag --title "Syzyply ${GITHUB_REF_NAME#v}" --notes-file packaging/RELEASE_NOTES.md
+        run: gh release create "$GITHUB_REF_NAME" dist/Syzyply-*.zip dist/Syzyply-*.sha256 --verify-tag --title "Syzyply ${GITHUB_REF_NAME#v}" --notes-file "packaging/notes/$GITHUB_REF_NAME.md"
