@@ -4,16 +4,23 @@
 
 **Align the Moon. Ply the frames.**
 
-月を連写した RAW（ARW）を放り込むと、いい写真を選んで、ぴったり重ねて、くっきりした1枚に仕上げる Windows アプリです。自分の α7 IV で撮った満月をきれいに仕上げたくて作りました。
+月を連写した RAW（ARW）を放り込むと、いい写真を選んで、ぴったり重ねて、くっきりした1枚に仕上げる Windows アプリです（Mac 版もお試し中）。自分の α7 IV で撮った満月をきれいに仕上げたくて作りました。
 
 読みは「シジプライ」。*syzygy*（天体が一直線に並ぶこと）+ *ply*（重ねた層）です。母音字はありません。
 
-*A Windows app that picks, aligns and stacks Moon bursts shot on a Sony α7 IV. The UI is in Japanese.*
+*A Windows app (Apple Silicon Mac beta available) that picks, aligns and stacks Moon bursts shot on a Sony α7 IV. The UI is in Japanese.*
 
 ### [ダウンロード（Windows 64bit）](https://github.com/Shogunism/syzyply/releases/latest)
 
 zip を展開して `Syzyply.exe` を開くだけ。Python はいりません。
 署名を付けていないので、初回は「Windows によって PC が保護されました」と出ることがあります。「詳細情報」→「実行」で開けます。
+
+### [Mac 版（お試し）](https://github.com/Shogunism/syzyply/releases/tag/mac-v0.3.0-beta.1)
+
+**Apple Silicon（M1 以降）・macOS 15 以降**で動きます。Intel の Mac では動きません。
+zip を展開して `Syzyply.app` を開きます。初回は警告が出るので、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で許可してください。
+
+作者が Mac を持っていないので、確かめたのは GitHub 上の Mac と合成した月の写真だけです。本物の ARW で動いたかどうか、[Issue](https://github.com/Shogunism/syzyply/issues) で教えてもらえると助かります。
 
 ![Syzyply の画面](assets/screenshot.png)
 
@@ -53,11 +60,11 @@ zip を展開して `Syzyply.exe` を開くだけ。Python はいりません。
 .\syzyply-cli.exe run --auto <ARWフォルダ> -o <出力先>
 ```
 
-`--auto` を外すと標準の設定で合成します。おすすめを見るだけなら `advise`、効果の検証だけなら `verify`、写真の評価だけなら `rank`。細かいオプションは `--help` で見られます。
+Mac では `Syzyply.app/Contents/MacOS/Syzyply` が同じ役目をします。`--auto` を外すと標準の設定で合成します。おすすめを見るだけなら `advise`、効果の検証だけなら `verify`、写真の評価だけなら `rank`。細かいオプションは `--help` で見られます。
 
 ## 気をつけてほしいこと
 
-- 動作を確認したのは、Windows 11 と α7 IV、600mm 前後で撮った月だけです
+- 実際の写真で動作を確認したのは、Windows 11 と α7 IV、600mm 前後で撮った月だけです
 - 同じ夜に撮った写真どうしを重ねてください。別の日だと月の欠け方や向きが変わるので、うまく合わないと思います
 - 月が画面の端で切れている写真は自動で外れます
 
@@ -79,7 +86,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-あとは `Syzyply.bat` をダブルクリック。テストは `.venv\Scripts\python -m pytest tests` です（写真を使うテストは、写真がなければ飛ばします）。
+あとは `Syzyply.bat` をダブルクリック。テストは `.venv\Scripts\python -m pytest tests` です（写真を使うテストは、写真がなければ飛ばします）。手元に月の写真がなければ、`scripts/make_sample.py` で合成した月の RAW を作れます。
 
 <details>
 <summary>配布版の作り方</summary>
@@ -93,6 +100,8 @@ py -3.12 -m venv .venv
 ```powershell
 .venv\Scripts\python packaging\build.py
 ```
+
+Mac 版は `mac-v0.3.0-beta.1` のようなタグで、お試し版として公開されます。`mac` ブランチに push すると、公開せずに試せます。
 
 アイコンは `assets/logo.svg` から `scripts/make_icon.py` で作っています。
 
